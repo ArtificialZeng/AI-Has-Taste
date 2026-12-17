@@ -20,6 +20,12 @@ That is the claim behind **AI Has Taste**: not a claim about consciousness, but 
 
 *A proof answers a question. A conjecture sets the next frontier.*
 
+> **Working note in numerical linear algebra**
+>
+> [A QRCP lower bound at minimal coherence and aspect ratio two](reproducible_source_code/QRCP/README.md) · [Python checks](reproducible_source_code/QRCP/qrcp_check.py) · [LaTeX source](reproducible_source_code/QRCP/qrcp_en.tex)
+>
+> Can choosing among tied pivots save QRCP when every row has the same norm? This AI-assisted candidate proof gives a family with $n=2k$ for which every legal pivot sequence yields a stretched-exponential lower bound on the inverse norm. The note awaits independent review and is separate from the archived PDF count.
+
 **Source availability:** All 223 BigWIN2 paired LaTeX/reproduction packages are included in this Git distribution. Older Smallmac/BigMac source availability is unchanged; excluded legacy LaTeX is not claimed to be present. [BigWIN2](#bigwin2) · [Complete directory](DIRECTORY_STRUCTURE.md). GitHub publication is user-authorized; completion requires a verified remote push.
 
 <details open>
