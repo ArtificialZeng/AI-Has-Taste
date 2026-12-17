@@ -10,11 +10,12 @@
   "provenance": {
     "tool": "Claude Code (Anthropic)",
     "first_obtained": "2026-11-18",
-    "archived": "2026-11-18"
+    "archived": "2026-11-18",
+    "revised": "2026-12-18"
   },
   "pdf": "pdfs/ClaudeCode/CC-P06_Fully_clued_Slitherlink_with_exactly_five_solutions.pdf",
-  "pdf_sha256": "5c0f23cabe2637fb30fb95c440b3ef880c3d5e0ddb54f347faf25cfeecbfccd9",
-  "pages": 4,
+  "pdf_sha256": "7a27dc900392c44f845c23b8e771996f713ae272f2c3829cf0af955f41054935",
+  "pages": 5,
   "latex": "reproducible_source_code/ClaudeCode/CC-P06/source/manuscript/main.tex",
   "reproducible_source": "reproducible_source_code/ClaudeCode/CC-P06/",
   "source_root": "reproducible_source_code/ClaudeCode/CC-P06/source/",
@@ -27,7 +28,7 @@
   "limitations": [
     "Not externally peer reviewed. The counts were confirmed by four programs: SAT enumeration and plain backtracking (author's side), a frontier dynamic program and an enumeration over totally even sets (written independently by a separate AI referee). slither_check.py repeats two of these with the Python standard library in two seconds.",
     "Proposition 3 (fewer than 144 cells => at most four solutions) rests on SAT answers without proof certificates; it was confirmed by the referee's independent exhaustive search, which does not use SAT.",
-    "The result of 2026-12-18 that no 12x12 diagram has exactly five solutions is computer-assisted. Its two programs share no code but prune by the same idea, and no human expert has checked it. The PDF and LaTeX source predate it.",
+    "Proposition 4 (2026-12-18: no 12x12 diagram has exactly five solutions) is computer-assisted. Its two programs share no code but prune by the same idea, and no human expert has checked it.",
     "Which multiplicities above six occur is not settled.",
     "Knuth's book and errata are cited, not reproduced."
   ],
@@ -37,7 +38,7 @@
   "source_files": 186,
   "source_sha256": {
     "source/evidence/bcount.c": "6111b954da617aa3dbb37a4d69de3a4a0a9c4dece393aa8103fe2c0e3bc3e20d",
-    "source/evidence/exactly_five_12x12/README.md": "8512ec54b0e47bca6dc98d9e41d314bf99c8b97723f4b165c0ecd45f78074232",
+    "source/evidence/exactly_five_12x12/README.md": "c2014bfcb7cdfd2aadde7f3253178728c134cb742818bb40a6cff22ad5b19750",
     "source/evidence/exactly_five_12x12/brute.cpp": "b782abeccde7694dd1dcca94edce3a7095d301a23e3e9a18e2d09dcccd04dab2",
     "source/evidence/exactly_five_12x12/logs/own_search.log": "67b7742d6f21e48c68c1429d9c06effb5b797dae269b1898a4932d0bfdcfaf96",
     "source/evidence/exactly_five_12x12/logs/own_search_hits.txt": "e16bf5655bb3cf1efb6ab2650495c5dac02c851d781a4f81a542b1fc51abb386",
@@ -221,7 +222,7 @@
     "source/evidence/slither_check.py": "2f357ead21e12b1facab3711b182862c49fd0a08e96992731bf4fed8e45d6a3a",
     "source/manuscript/m5_13x13.png": "f022b08abc9f596b8647e573532b7edae3b67e9d56f5dbdeca8d5ade56e871fd",
     "source/manuscript/m6_12x12.png": "960645b50645255ff759903e0c8c12fe6590febb0bae671af91ebe9b4296594a",
-    "source/manuscript/main.tex": "f5420696f3d8fab59c486305ced97de9b3abdb7cbc918b3334e153364a1ce063"
+    "source/manuscript/main.tex": "5aae69b4963f877497e498f10729f7214a1c3445c76f88247edb3e33c30131ea"
   },
   "introduces_new_conjecture": false
 }

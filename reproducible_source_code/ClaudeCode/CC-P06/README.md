@@ -2,7 +2,7 @@
 
 [Final PDF / 最终稿](../../../pdfs/ClaudeCode/CC-P06_Fully_clued_Slitherlink_with_exactly_five_solutions.pdf) · [LaTeX entry / 入口](source/manuscript/main.tex) · [Evidence / 复现材料](source/evidence/)
 
-Collection / 合集: Claude Code. First obtained / 首次得到: 2026-11-18. Archived / 入库: 2026-11-18.
+Collection / 合集: Claude Code. First obtained / 首次得到: 2026-11-18. Archived / 入库: 2026-11-18. Revised / 修订: 2026-12-18 (Proposition 4 added / 新增命题 4).
 
 ## Result / 结论
 
@@ -23,8 +23,8 @@ four, so the 12×12 diagram has the least possible area.
 **Added 18 December 2026.** No 12×12 diagram has exactly five solutions: up to rotation and reflection, the 12×12 diagram with
 six solutions is the only one with five or more. So the least area for exactly five solutions is **169**, attained by the
 13×13 diagram above. This comes from a complete search with two separately written programs; see
-[`exactly_five_12x12/`](source/evidence/exactly_five_12x12/). The PDF and LaTeX source date from 18 November and still give
-this area as "144 or 169".
+[`exactly_five_12x12/`](source/evidence/exactly_five_12x12/). It is Proposition 4 of the revised manuscript; the version of
+18 November gave this area as "144 or 169".
 
 2023 年，高德纳在 TAOCP 第 7.2.2.1–411 题答案的勘误中写道："目前未知是否可能恰好有五个环。"上面这个 13×13 全线索
 Slitherlink（数回）盘面**恰好有五个解**。另有恰好六个解的 12×12 与 13×13 全线索盘面，回答了 Beluhov 论文第 10 节"是否
@@ -32,7 +32,7 @@ Slitherlink（数回）盘面**恰好有五个解**。另有恰好六个解的 1
 
 **2026 年 12 月 18 日补充：** 不存在恰好有五个解的 12×12 盘面；在旋转和镜像意义下，上述六个解的 12×12 盘面是唯一一个有五个或更多
 解的。因此恰好五个解的最小面积是 **169**，由上面的 13×13 盘面达到。该结论来自两个分别编写的程序的完整穷举，见
-[`exactly_five_12x12/`](source/evidence/exactly_five_12x12/)。PDF 与 LaTeX 源文件写于 11 月 18 日，其中仍写作"144 或 169"。
+[`exactly_five_12x12/`](source/evidence/exactly_five_12x12/)。它是修订稿中的命题 4；11 月 18 日的版本写作"144 或 169"。
 
 ## Check it yourself / 自行验证
 
@@ -56,7 +56,7 @@ python3 slither_check.py
 
 - Not externally peer reviewed. The counts were confirmed by four programs: SAT enumeration and plain backtracking (author's side), a frontier dynamic program and an enumeration over totally even sets (written independently by a separate AI referee). slither_check.py repeats two of these with the Python standard library in two seconds.
 - Proposition 3 (fewer than 144 cells => at most four solutions) rests on SAT answers without proof certificates; it was confirmed by the referee's independent exhaustive search, which does not use SAT.
-- The 12×12 result of 18 December 2026 is computer-assisted. Its two programs share no code but prune by the same idea, and no human expert has checked it.
+- Proposition 4 (the 12×12 result of 18 December 2026) is computer-assisted. Its two programs share no code but prune by the same idea, and no human expert has checked it.
 - Which multiplicities above six occur is not settled.
 - Knuth's book and errata are cited, not reproduced.
 
