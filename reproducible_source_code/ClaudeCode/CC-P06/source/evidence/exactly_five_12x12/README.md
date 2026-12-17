@@ -1,6 +1,6 @@
 # No 12×12 diagram has exactly five solutions
 
-Computed on 18 December 2026, one month after the manuscript. Sizes are in cells.
+Computed on 18 December 2026. This is Proposition 4 of the revised manuscript. Sizes are in cells.
 
 **Result.** Up to rotation and reflection, `../found/m6_12x12.txt` (six solutions) is the only fully clued 12×12 diagram
 with five or more solutions. So no 12×12 diagram has exactly five, and the least area of a diagram with exactly five
@@ -28,7 +28,7 @@ There are no time or node limits.
 
 ## Why 169
 
-Five or more solutions require gcd(m+1, n+1) ≥ 4. Below 144 cells they are excluded by the proposition in the manuscript.
+Five or more solutions require gcd(m+1, n+1) ≥ 4. Below 144 cells they are excluded by Proposition 3 of the manuscript.
 From 144 to 168 cells the shapes with gcd ≥ 4 are 12×12 and 3×51, 3×55, 4×39, 5×29, 6×27, 7×23, 11×15. The seven
 non-square shapes have no diagram with five or more solutions: see `logs/shapes_144_to_171.log`, and
 `../referee/rect/` for the referee's earlier runs.

@@ -126,7 +126,7 @@ Tang–Zhang 提出的 Schatten 范数公式是起点。精确反例表明，它
 </details>
 
 
-本仓库共 **461 份数学研究文稿／2,396 页**，包括证明、反驳、部分结果及提出新猜想的论文。这是文稿数量，不代表完整解决了461道原始开放问题。
+本仓库共 **461 份数学研究文稿／2,397 页**，包括证明、反驳、部分结果及提出新猜想的论文。这是文稿数量，不代表完整解决了461道原始开放问题。
 
 八个PDF目录按来源和猜想类型区分（`pdfs/ClaudeCode/` 于2026-11-16新增，`pdfs/Neon/` 于2026-11-27新增，[Neon](#neon)）；BigWIN2逐篇链接PDF、LaTeX及复现材料，猜想稿统一位于 `pdfs/ai-conjecture/`。
 
@@ -148,7 +148,7 @@ Tang–Zhang 提出的 Schatten 范数公式是起点。精确反例表明，它
 | **CC-P03** · Claude Code<br>[How many edges can be removed from a flower snark line graph?](pdfs/ClaudeCode/CC-P03_Removing_edges_from_flower_snark_line_graphs.pdf)<br>关于高德纳 TAOCP 第 7.2.2.3–233 题：对每个奇数 q ≥ 5，花形 snark 线图 L(J_q) 最多删 9 条边仍不能 3 着色，且 9 边集恰为 4q 个爪集（q = 3 时为 15）。高德纳此前最好为 9。转移矩阵证明（T² = T⁴）；附独立核对程序。 | [main.tex](reproducible_source_code/ClaudeCode/CC-P03/source/manuscript/main.tex) | [CC-P03](reproducible_source_code/ClaudeCode/CC-P03/) |
 | **CC-P04** · Claude Code<br>[The largest removable edge sets of the pinched Sierpinski gasket](pdfs/ClaudeCode/CC-P04_Largest_removable_edge_sets_of_the_pinched_Sierpinski_gasket.pdf)<br>关于高德纳 TAOCP 第 7.2.2.3–227 题：对每个 n ≥ 2，捏合 Sierpiński 垫片的最大可删边集恰有 2^(n−1)+1 条边，且恰为 Filip Stappers 的 2^(n−1) 个集合，证实了书中答案的猜想（此前仅知 n ≤ 4）。角轮廓精确递推；附独立核对程序。 | [main.tex](reproducible_source_code/ClaudeCode/CC-P04/source/manuscript/main.tex) | [CC-P04](reproducible_source_code/ClaudeCode/CC-P04/) |
 | **CC-P05** · Claude Code<br>[Three remarks on TAOCP Pre-Fascicle 8A: exercises 157(b), 204(b) and 205](pdfs/ClaudeCode/CC-P05_Three_remarks_on_Pre-Fascicle_8A_157b_204b_205.pdf)<br>关于高德纳 TAOCP 7.2.2.4 草稿：解释为何没有每类棋步都用两次的 8×8 闭合马步巡游（五类棋步恒为 8 步；第 157(b) 题答案原称原因未知），订正第 204(b) 题答案，并解决研究题 205 的单键情形（精确平均与渐近）。 | [main.tex](reproducible_source_code/ClaudeCode/CC-P05/source/manuscript/main.tex) | [CC-P05](reproducible_source_code/ClaudeCode/CC-P05/) |
-| **CC-P06** · Claude Code<br>[A fully clued Slitherlink diagram with exactly five solutions](pdfs/ClaudeCode/CC-P06_Fully_clued_Slitherlink_with_exactly_five_solutions.pdf)<br>回答高德纳 2023 年在 TAOCP 第 7.2.2.1–411 题答案中新增的问题（"目前未知是否可能恰好有五个环"）：一个恰好有五个解的 13×13 全线索 Slitherlink 盘面；另有恰好六个解的 12×12 与 13×13 盘面，并证明面积小于 144 格时不可能有五个或更多解。 | [main.tex](reproducible_source_code/ClaudeCode/CC-P06/source/manuscript/main.tex) | [CC-P06](reproducible_source_code/ClaudeCode/CC-P06/) |
+| **CC-P06** · Claude Code<br>[A fully clued Slitherlink diagram with exactly five solutions](pdfs/ClaudeCode/CC-P06_Fully_clued_Slitherlink_with_exactly_five_solutions.pdf)<br>回答高德纳 2023 年在 TAOCP 第 7.2.2.1–411 题答案中新增的问题（"目前未知是否可能恰好有五个环"）：一个恰好有五个解的 13×13 全线索 Slitherlink 盘面；另有恰好六个解的 12×12 与 13×13 盘面，并证明面积小于 144 格时不可能有五个或更多解。不存在恰好有五个解的 12×12 盘面，因此恰好五个解的最小面积是 169。 | [main.tex](reproducible_source_code/ClaudeCode/CC-P06/source/manuscript/main.tex) | [CC-P06](reproducible_source_code/ClaudeCode/CC-P06/) |
 | **CC-P07** · Claude Code<br>[There are no nine poison cards in Late Binding solitaire](pdfs/ClaudeCode/CC-P07_No_nine_poison_cards_in_Late_Binding_solitaire.pdf)<br>解决 Ross 1989 年提出、高德纳在 TAOCP 第 7.2.2.2–486 题答案中列为未解的问题：Late Binding 纸牌不存在 9 张毒牌开局（全部 34,260,563 种模式，经独立复核），并给出 13 张的毒牌开局；最短长度在 10 到 13 之间。 | [main.tex](reproducible_source_code/ClaudeCode/CC-P07/source/manuscript/main.tex) | [CC-P07](reproducible_source_code/ClaudeCode/CC-P07/) |
 
 </details>
@@ -797,7 +797,7 @@ AI-Has-Taste/
 ├── README.md / README.zh-CN.md         English / 中文 catalogs
 ├── DIRECTORY_STRUCTURE.md             layout and naming
 ├── UPLOAD_GUIDE.md                    authorized publication checklist
-├── archive-manifest.json              461 PDFs / 2396 pages
+├── archive-manifest.json              461 PDFs / 2397 pages
 ├── assets/
 │   ├── BigWIN2/
 │   │   ├── catalog.json               223 manuscripts from this workflow
@@ -871,3 +871,5 @@ AI-Has-Taste/
 <!-- BEGIN NEON RELEASE NOTE -->
 **Neon 新增（2026-11-27）：** 在目录末尾的新合集 `Neon` 中新增 1 篇由 **Gemini 4 Neon** 在作者指导下完成的文稿 NEON-P01（*Star-Pack Dominance and Forced-Prime CRT Lower Bounds for the Agoh–Giuga Conjecture*，13 页，部分定理）及其完整配套包（LaTeX 源码、含 846 组二维格见证的零浮点精确证书、经 AST 审计的独立零浮点验证器、单元测试与篡改拦截测试及审计记录）。仓库现为 461 份文稿／2,396 页。其余 PDF、源码与门控文件字节均未改动。本文稿未经外部同行评审，完整 Agoh–Giuga 猜想仍处于开放状态。
 <!-- END NEON RELEASE NOTE -->
+
+**CC-P06 修订（2026-12-18）：** 新增命题 4：不存在恰好有五个解的 12×12 全线索 Slitherlink 盘面，因此恰好五个解的最小面积是 169。PDF 由 4 页增至 5 页，相应程序与日志已加入配套包。仓库现为 461 份文稿／2,397 页。其余 PDF、源码与门控文件字节均未改动。

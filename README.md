@@ -126,7 +126,7 @@ Fresh AI review is not external peer review. A successful script is not a proof 
 </details>
 
 
-The archive contains **461 research manuscripts / 2,396 pages**, including proofs, disproofs, partial results and papers introducing new conjectures. This is a manuscript count, not a claim that 461 original open problems have been solved.
+The archive contains **461 research manuscripts / 2,397 pages**, including proofs, disproofs, partial results and papers introducing new conjectures. This is a manuscript count, not a claim that 461 original open problems have been solved.
 
 Eight PDF folders distinguish origin collections and conjecture papers; `pdfs/ClaudeCode/` was added on 2026-11-16 and `pdfs/Neon/` was added on 2026-11-27 ([Neon](#neon)). BigWIN2 links each PDF, LaTeX entry and reproduction package; conjecture papers are under `pdfs/ai-conjecture/`.
 
@@ -148,7 +148,7 @@ A separate collection for results obtained with Claude Code (Anthropic) under th
 | **CC-P03** · Claude Code<br>[How many edges can be removed from a flower snark line graph?](pdfs/ClaudeCode/CC-P03_Removing_edges_from_flower_snark_line_graphs.pdf)<br>On Knuth's TAOCP exercise 7.2.2.3–233: for every odd q ≥ 5 at most nine edges can be removed from the flower snark line graph L(J_q) so that it stays non-3-colourable, and the nine-edge sets are exactly the 4q claw sets (q = 3: fifteen). Knuth's best was nine. Transfer-matrix proof (T² = T⁴); stand-alone checker. | [main.tex](reproducible_source_code/ClaudeCode/CC-P03/source/manuscript/main.tex) | [CC-P03](reproducible_source_code/ClaudeCode/CC-P03/) |
 | **CC-P04** · Claude Code<br>[The largest removable edge sets of the pinched Sierpinski gasket](pdfs/ClaudeCode/CC-P04_Largest_removable_edge_sets_of_the_pinched_Sierpinski_gasket.pdf)<br>On Knuth's TAOCP exercise 7.2.2.3–227: for every n ≥ 2 the largest sets of edges removable from the pinched Sierpiński gasket without making it 3-colourable have 2^(n−1)+1 edges and are exactly Filip Stappers' 2^(n−1) sets, as conjectured in the answer (known for n ≤ 4). Exact corner-profile recursion; stand-alone checker. | [main.tex](reproducible_source_code/ClaudeCode/CC-P04/source/manuscript/main.tex) | [CC-P04](reproducible_source_code/ClaudeCode/CC-P04/) |
 | **CC-P05** · Claude Code<br>[Three remarks on TAOCP Pre-Fascicle 8A: exercises 157(b), 204(b) and 205](pdfs/ClaudeCode/CC-P05_Three_remarks_on_Pre-Fascicle_8A_157b_204b_205.pdf)<br>On Knuth's draft of TAOCP 7.2.2.4: why no closed 8×8 knight's tour has two moves of every class (five classes always carry exactly eight moves; answer 157(b) said no explanation was known), a correction to answer 204(b), and the one-key case of research problem 205 (exact average and asymptotics). | [main.tex](reproducible_source_code/ClaudeCode/CC-P05/source/manuscript/main.tex) | [CC-P05](reproducible_source_code/ClaudeCode/CC-P05/) |
-| **CC-P06** · Claude Code<br>[A fully clued Slitherlink diagram with exactly five solutions](pdfs/ClaudeCode/CC-P06_Fully_clued_Slitherlink_with_exactly_five_solutions.pdf)<br>Answers the question Knuth added in 2023 to the answer of TAOCP exercise 7.2.2.1–411 ("currently unknown whether or not exactly five loops are possible"): a fully clued 13×13 Slitherlink diagram with exactly five solutions; also 12×12 and 13×13 diagrams with exactly six, and no five or more below 144 cells. | [main.tex](reproducible_source_code/ClaudeCode/CC-P06/source/manuscript/main.tex) | [CC-P06](reproducible_source_code/ClaudeCode/CC-P06/) |
+| **CC-P06** · Claude Code<br>[A fully clued Slitherlink diagram with exactly five solutions](pdfs/ClaudeCode/CC-P06_Fully_clued_Slitherlink_with_exactly_five_solutions.pdf)<br>Answers the question Knuth added in 2023 to the answer of TAOCP exercise 7.2.2.1–411 ("currently unknown whether or not exactly five loops are possible"): a fully clued 13×13 Slitherlink diagram with exactly five solutions; also 12×12 and 13×13 diagrams with exactly six, and no five or more below 144 cells. No 12×12 diagram has exactly five, so the least area for exactly five is 169. | [main.tex](reproducible_source_code/ClaudeCode/CC-P06/source/manuscript/main.tex) | [CC-P06](reproducible_source_code/ClaudeCode/CC-P06/) |
 | **CC-P07** · Claude Code<br>[There are no nine poison cards in Late Binding solitaire](pdfs/ClaudeCode/CC-P07_No_nine_poison_cards_in_Late_Binding_solitaire.pdf)<br>Settles Ross's 1989 question, recorded as unsolved in the answer to TAOCP exercise 7.2.2.2–486: no 9-card poison start exists in Late Binding solitaire (all 34,260,563 patterns, independently re-verified), and a 13-card poison start is given; the least length is 10 to 13. | [main.tex](reproducible_source_code/ClaudeCode/CC-P07/source/manuscript/main.tex) | [CC-P07](reproducible_source_code/ClaudeCode/CC-P07/) |
 
 </details>
@@ -797,7 +797,7 @@ AI-Has-Taste/
 ├── README.md / README.zh-CN.md         English / 中文 catalogs
 ├── DIRECTORY_STRUCTURE.md             layout and naming
 ├── UPLOAD_GUIDE.md                    authorized publication checklist
-├── archive-manifest.json              461 PDFs / 2396 pages
+├── archive-manifest.json              461 PDFs / 2397 pages
 ├── assets/
 │   ├── BigWIN2/
 │   │   ├── catalog.json               223 manuscripts from this workflow
@@ -871,3 +871,5 @@ The next release should make more of the research replayable—not merely make t
 <!-- BEGIN NEON RELEASE NOTE -->
 **Neon addition (2026-11-27):** One manuscript, NEON-P01 (*Star-Pack Dominance and Forced-Prime CRT Lower Bounds for the Agoh–Giuga Conjecture*, 13 pages, partial theorem), produced with **Gemini 4 Neon** under the author's direction, was added at the end of the catalog in the new `Neon` collection with its paired LaTeX source, exact zero-float certificate (846 2D lattice witnesses), standalone AST-audited zero-float verifier, unit/tamper test suite, and audit records. The archive now has 461 manuscripts / 2,396 pages. No existing PDF, source, or gate byte was changed. This manuscript is not externally peer reviewed; the full Agoh–Giuga conjecture remains open.
 <!-- END NEON RELEASE NOTE -->
+
+**CC-P06 revision (2026-12-18):** Proposition 4 was added: no fully clued 12×12 Slitherlink diagram has exactly five solutions, so the least area for exactly five is 169. The PDF grew from 4 to 5 pages, and the programs and logs were added to its package. The archive now has 461 manuscripts / 2,397 pages. No other PDF, source or gate byte was changed.
