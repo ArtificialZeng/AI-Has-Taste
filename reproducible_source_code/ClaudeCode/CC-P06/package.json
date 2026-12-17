@@ -5,8 +5,8 @@
   "batch_label": "Claude Code",
   "kind": "resolution-paper",
   "original_status": "Proved",
-  "scope": "Existence of fully clued Slitherlink diagrams with exactly five and exactly six solutions; nonexistence of five or more below 144 cells.",
-  "gate_basis": "slither_check.py (Python standard library): backtracking count and totally-even-set count for the 13x13 five-solution diagram, the two six-solution diagrams, Knuth's 6x6 example and 32/23. bcount.c: independent C counter. search/: clique search over totally even differences (needs PySAT). referee/: the separate referee's programs and logs.",
+  "scope": "Existence of fully clued Slitherlink diagrams with exactly five and exactly six solutions; nonexistence of five or more below 144 cells; nonexistence of a 12x12 diagram with exactly five solutions (added 2026-12-18), so the least area for exactly five is 169.",
+  "gate_basis": "slither_check.py (Python standard library): backtracking count and totally-even-set count for the 13x13 five-solution diagram, the two six-solution diagrams, Knuth's 6x6 example and 32/23. bcount.c: independent C counter. search/: clique search over totally even differences (needs PySAT). referee/: the separate referee's programs and logs. exactly_five_12x12/: the complete 12x12 search of 2026-12-18.",
   "provenance": {
     "tool": "Claude Code (Anthropic)",
     "first_obtained": "2026-11-18",
@@ -21,21 +21,38 @@
   "main_tex": "manuscript/main.tex",
   "dependencies": [
     "Python 3.8+ standard library for slither_check.py.",
-    "A C compiler for bcount.c and referee/msearch*.c.",
+    "A C compiler for bcount.c, referee/msearch*.c and exactly_five_12x12/xsearch.c (a C++ compiler for brute.cpp).",
     "PySAT (CaDiCaL) for search/."
   ],
   "limitations": [
     "Not externally peer reviewed. The counts were confirmed by four programs: SAT enumeration and plain backtracking (author's side), a frontier dynamic program and an enumeration over totally even sets (written independently by a separate AI referee). slither_check.py repeats two of these with the Python standard library in two seconds.",
     "Proposition 3 (fewer than 144 cells => at most four solutions) rests on SAT answers without proof certificates; it was confirmed by the referee's independent exhaustive search, which does not use SAT.",
-    "Whether a 12x12 diagram with exactly five solutions exists, and which multiplicities above six occur, is not settled.",
+    "The result of 2026-12-18 that no 12x12 diagram has exactly five solutions is computer-assisted. Its two programs share no code but prune by the same idea, and no human expert has checked it. The PDF and LaTeX source predate it.",
+    "Which multiplicities above six occur is not settled.",
     "Knuth's book and errata are cited, not reproduced."
   ],
   "entrypoints": [
     "python3 evidence/slither_check.py"
   ],
-  "source_files": 170,
+  "source_files": 186,
   "source_sha256": {
     "source/evidence/bcount.c": "6111b954da617aa3dbb37a4d69de3a4a0a9c4dece393aa8103fe2c0e3bc3e20d",
+    "source/evidence/exactly_five_12x12/README.md": "8512ec54b0e47bca6dc98d9e41d314bf99c8b97723f4b165c0ecd45f78074232",
+    "source/evidence/exactly_five_12x12/brute.cpp": "b782abeccde7694dd1dcca94edce3a7095d301a23e3e9a18e2d09dcccd04dab2",
+    "source/evidence/exactly_five_12x12/logs/own_search.log": "67b7742d6f21e48c68c1429d9c06effb5b797dae269b1898a4932d0bfdcfaf96",
+    "source/evidence/exactly_five_12x12/logs/own_search_hits.txt": "e16bf5655bb3cf1efb6ab2650495c5dac02c851d781a4f81a542b1fc51abb386",
+    "source/evidence/exactly_five_12x12/logs/recount_hits.log": "fef07318251f6a562d06122933af98a52b9152eccced62ecf02c915dbea8e60b",
+    "source/evidence/exactly_five_12x12/logs/referee_search_120_jobs.log": "cf66a6daaf0100818284bff7737846e1e067ba36c9fbc8988c3c32acc5d496f6",
+    "source/evidence/exactly_five_12x12/logs/shapes_144_to_171.log": "649a7316e8cbed3c4e4ad39f9b450e070d5076ccbc2d7439e8bae6e766846416",
+    "source/evidence/exactly_five_12x12/logs/validation_vs_bruteforce.log": "0398b0330151da1eb2c47fd59583de22792496b246422dd1bd53891f94e2acf7",
+    "source/evidence/exactly_five_12x12/orb.py": "f20e9a61e735583190939eca76d2b296e33c15edc0a4e7036672dfb6c52cffc5",
+    "source/evidence/exactly_five_12x12/recount.py": "c2a4c6dc0678bc6b32238c9d36fb45738448b65225eddd4895aeb5982e656578",
+    "source/evidence/exactly_five_12x12/recount_hits.py": "0e14a12efa137f6198e16b59388ec9bf23583ef9ae5b20a1bb6984d2546cb4db",
+    "source/evidence/exactly_five_12x12/run.sh": "2f5816749236e7dd0a5485f9374ae1b459d3316af668eb9ac5dea39f83e59e1f",
+    "source/evidence/exactly_five_12x12/run_referee.sh": "9efa85d250d7075adea2432d61091bc502e8e71ea3c41aac54e77a577e4f48a4",
+    "source/evidence/exactly_five_12x12/shapes_144_to_171.sh": "f20ced21be2c65a93f46170a5e09cc1e55ef3292b0bd317348c7a292b353e682",
+    "source/evidence/exactly_five_12x12/validate.sh": "96714bf8f2d9853a28d8667a0912dd6f03a3bff34d4786249d959f760d192ad2",
+    "source/evidence/exactly_five_12x12/xsearch.c": "93bc07566d16395d9a62bdb73255bfab36385913ffed34cd575cfb36025749e7",
     "source/evidence/found/knuth4.txt": "83fba9d9bbe326167c51e353112f607b49505e3d62082e4d73affe5099056c5d",
     "source/evidence/found/loops.json": "558a513a76fa15c8898b8e195e5c97ce884419f4b37b586a8f6360f1f82c8440",
     "source/evidence/found/m5_13x13.png": "69d99835460b152b8fbaff904d0a660c3cb778f5785ee8e2d8f140cca6267240",
