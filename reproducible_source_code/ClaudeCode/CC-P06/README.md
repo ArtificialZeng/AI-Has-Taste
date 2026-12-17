@@ -20,9 +20,19 @@ There are also fully clued 12×12 and 13×13 diagrams with **exactly six** solut
 (arXiv:2308.08798, §10) whether five or more is possible; and every fully clued diagram with fewer than 144 cells has at most
 four, so the 12×12 diagram has the least possible area.
 
+**Added 18 December 2026.** No 12×12 diagram has exactly five solutions: up to rotation and reflection, the 12×12 diagram with
+six solutions is the only one with five or more. So the least area for exactly five solutions is **169**, attained by the
+13×13 diagram above. This comes from a complete search with two separately written programs; see
+[`exactly_five_12x12/`](source/evidence/exactly_five_12x12/). The PDF and LaTeX source date from 18 November and still give
+this area as "144 or 169".
+
 2023 年，高德纳在 TAOCP 第 7.2.2.1–411 题答案的勘误中写道："目前未知是否可能恰好有五个环。"上面这个 13×13 全线索
 Slitherlink（数回）盘面**恰好有五个解**。另有恰好六个解的 12×12 与 13×13 全线索盘面，回答了 Beluhov 论文第 10 节"是否
 存在至少五个解"的问题；穷举搜索还表明，面积小于 144 格的全线索盘面最多四个解，因此 12×12 的例子面积最小。
+
+**2026 年 12 月 18 日补充：** 不存在恰好有五个解的 12×12 盘面；在旋转和镜像意义下，上述六个解的 12×12 盘面是唯一一个有五个或更多
+解的。因此恰好五个解的最小面积是 **169**，由上面的 13×13 盘面达到。该结论来自两个分别编写的程序的完整穷举，见
+[`exactly_five_12x12/`](source/evidence/exactly_five_12x12/)。PDF 与 LaTeX 源文件写于 11 月 18 日，其中仍写作"144 或 169"。
 
 ## Check it yourself / 自行验证
 
@@ -38,14 +48,16 @@ python3 slither_check.py
 | `bcount.c` | Independent C backtracking counter (`cc -O2 bcount.c -o bcount && ./bcount found/m5_13x13.txt`) |
 | `found/` | The diagrams, their loops (pictures and `loops.json`) |
 | `search/` | The clique search over totally even differences (`teven.py`, `teven2.py`), the generic five-copy model (`satk.py`), notes |
-| `logs/` | Search logs, including all square grids up to 12×12 cells and 35 rectangular grids |
+| `logs/` | Search logs: complete for square grids up to 11×11 cells and the 35 rectangular grids, partial for larger squares. Files outside `rect/` are named by vertices, so `12x16` is 11×15 cells |
+| `exactly_five_12x12/` | The complete 12×12 search of December 2026, with its programs, logs and validation |
 | `referee/` | The separate AI referee's report, its frontier-DP counter, totally-even counter and exhaustive searches, with logs |
 
 ## Scope and limitations / 范围与局限
 
 - Not externally peer reviewed. The counts were confirmed by four programs: SAT enumeration and plain backtracking (author's side), a frontier dynamic program and an enumeration over totally even sets (written independently by a separate AI referee). slither_check.py repeats two of these with the Python standard library in two seconds.
 - Proposition 3 (fewer than 144 cells => at most four solutions) rests on SAT answers without proof certificates; it was confirmed by the referee's independent exhaustive search, which does not use SAT.
-- Whether a 12x12 diagram with exactly five solutions exists, and which multiplicities above six occur, is not settled.
+- The 12×12 result of 18 December 2026 is computer-assisted. Its two programs share no code but prune by the same idea, and no human expert has checked it.
+- Which multiplicities above six occur is not settled.
 - Knuth's book and errata are cited, not reproduced.
 
 本条目未经外部同行评审；结论由四个程序独立核对（其中两个由独立的 AI 审稿代理编写）。高德纳原书与勘误只作引用，不转载原文。
