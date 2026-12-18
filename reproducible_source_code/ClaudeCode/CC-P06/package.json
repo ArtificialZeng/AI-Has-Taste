@@ -35,7 +35,7 @@
   "entrypoints": [
     "python3 evidence/slither_check.py"
   ],
-  "source_files": 186,
+  "source_files": 220,
   "source_sha256": {
     "source/evidence/bcount.c": "6111b954da617aa3dbb37a4d69de3a4a0a9c4dece393aa8103fe2c0e3bc3e20d",
     "source/evidence/exactly_five_12x12/README.md": "c2014bfcb7cdfd2aadde7f3253178728c134cb742818bb40a6cff22ad5b19750",
@@ -220,9 +220,57 @@
     "source/evidence/search/teven.py": "097e2a4df3cf230800d60c5fa454947d8e309b0cf1e8f8fda0075dad9f45eff3",
     "source/evidence/search/teven2.py": "743cb76b41dc10bf53e47af39eed9e6a8281fea605ade031080a36a4cdb76eb9",
     "source/evidence/slither_check.py": "2f357ead21e12b1facab3711b182862c49fd0a08e96992731bf4fed8e45d6a3a",
+    "source/evidence/weak_12x12/README.md": "cea62d167cc0af449430c37479d91aa92ae8b3affe2ef900c7052fb982e883d0",
+    "source/evidence/weak_12x12/audit.cpp": "d69a66579ea7b5d71d2a60412d99b22871b568ced2dd73c101708478ee373025",
+    "source/evidence/weak_12x12/audit.py": "e785b4f5dd2886955f9cbfd642d77b4f698a9f0d47cae38954cdf5d46fec1e1d",
+    "source/evidence/weak_12x12/compare.py": "9f56b2e1cb9a3829b534ca931baae48e1b09aecd8355356fce4e7cd382bf9f47",
+    "source/evidence/weak_12x12/crosscheck.py": "fef71491f7cf1376aa67cb24eaf88f092f3f44610e8363ee01375cd524b9fcd7",
+    "source/evidence/weak_12x12/diffsets.py": "a925c6816e39d5afa0fe34f3647267a3adf5a6d7b772d1c9127d3271555c5670",
+    "source/evidence/weak_12x12/examples/case5_3_10_12x12.txt": "14df9837315f5ccc518c3c5ed2c43af061f0f81420cb466c76461d40b4fdde81",
+    "source/evidence/weak_12x12/examples/example-12-5-0.txt": "dc29aaef5634a6e1d6f6d4f9544a6e43fb0771f125bc0f40a03ef23cde54f014",
+    "source/evidence/weak_12x12/examples/example-12-5-1.txt": "24e89746a849767fa6055fc798274f93c670bbc2593efe555418d1ce67cc5354",
+    "source/evidence/weak_12x12/examples/example-12-5-2.txt": "6cbcbb3ce4c07347f17ecb72d996b99702e1626375449ece59d75e0ab2ef6a7d",
+    "source/evidence/weak_12x12/examples/example-12-5-3.txt": "4c29726aeb742dfacc9fba47bd2e7356168ac83bb88fdc774a70b147c03eb7c1",
+    "source/evidence/weak_12x12/examples/example-12-5-4.txt": "4b8c13407103b465a0e03eb57891b960356b70eddb3738cf1c8dd18e3deacfd9",
+    "source/evidence/weak_12x12/examples/example-12-6-0.txt": "b35b6ad148a3e3af5caad6a1ff46285debd469db9f3be58e27b8bcb5301c08c6",
+    "source/evidence/weak_12x12/examples/example-12-6-1.txt": "cd2a8bf603fe633984170dc02e5d97ab3de458dafeb309d333a08998bf75e94e",
+    "source/evidence/weak_12x12/examples/example-12-6-2.txt": "a3b83c60f6b68b51f9816d3b828848b3abbb387eb49286a4dac0fa92d45e0505",
+    "source/evidence/weak_12x12/examples/example-12-6-3.txt": "1b6bfe45f5683abc228eababc797de8105833d7478d841f2bb143a44739bc40a",
+    "source/evidence/weak_12x12/examples/example-12-6-4.txt": "071d3250bc71b285d68322d44645a1a96589f5ae95d88dae63bd04712c74c7a9",
+    "source/evidence/weak_12x12/examples/example-12-6-6.txt": "d7b5ad19b970c8fc8212ad0dfca6ecf338053b32bba90fcfb16b27e25e30c0ca",
+    "source/evidence/weak_12x12/examples/example-12-7-0.txt": "db73c41832c16b751f6d1284509809ea7710a2a7d01efb6f8864d7aa34a13802",
+    "source/evidence/weak_12x12/examples/example-12-8-0.txt": "3d9ead5e161b3bee78dbfcad063538411f7f83bef126ad92479aae8af1a28eda",
+    "source/evidence/weak_12x12/examples/example-12-9-0.txt": "f832856e3567b258c5afde300599b6f858c40d4e2ab37e788f0caafa981a55e1",
+    "source/evidence/weak_12x12/examples/m5_13x13.txt": "febd96020ed881338da305f22c8b7793add140db6e6579646ec99e73b5bbeb2a",
+    "source/evidence/weak_12x12/examples/m6_12x12.txt": "b41698ef57f40559dfd2ea822b0ac41e63cafd56ea5bf68ff913f47c3225dab7",
+    "source/evidence/weak_12x12/examples/m6_13x13.txt": "c331e492e292a963cf72bddf69c9450ef6aa7a9f6e99b08319952f14ffad5f72",
+    "source/evidence/weak_12x12/logs/audit.log": "a098527c30646af102b72bc3c66ff1bc3e90d41d766f2a3862670fbbf461b2f7",
+    "source/evidence/weak_12x12/logs/candidates.log": "e32dd86fafdb0cbc1d164c561f25a78167aa6091571e552c27b0ebf8c201df1b",
+    "source/evidence/weak_12x12/logs/comparison.log": "756a2cb116eb5717ae0325ad6eb66a17789a8ee26feec572e6b107ecd5835ac0",
+    "source/evidence/weak_12x12/logs/rows.log": "76712fd08f1bc1caffbd21d3ea66b4c82062eab93291f720100ed41e3f5b77a7",
+    "source/evidence/weak_12x12/logs/survey.log": "d48d9ef102558def2bf2b105880baabc890ec905718b176ee9e76e3d8565c4db",
+    "source/evidence/weak_12x12/logs/verified.log": "c74af5003dd95bf9b2b2acd6839c04659c97c0abeb30b9ca85e510f57a0ed0f9",
+    "source/evidence/weak_12x12/reproduce.sh": "4c4c95bc95a69b660a495bae407e3fcffdc570af2fa7738dc80396228750c84a",
+    "source/evidence/weak_12x12/subset.inc": "bc4639bc0016ca5d607f9bbf1251d849c69f0afb9caa75719416d749b6b70096",
+    "source/evidence/weak_12x12/survey.cpp": "42ee8ce2dab8d6a894c99953e0b0b535daff46819c3112ad0805583eec7a1347",
+    "source/evidence/weak_12x12/verify.py": "633ac1c58e7bc2fe67070b295733740cf5e18d53d127fba78f4d22d6955e5183",
     "source/manuscript/m5_13x13.png": "f022b08abc9f596b8647e573532b7edae3b67e9d56f5dbdeca8d5ade56e871fd",
     "source/manuscript/m6_12x12.png": "960645b50645255ff759903e0c8c12fe6590febb0bae671af91ebe9b4296594a",
     "source/manuscript/main.tex": "5aae69b4963f877497e498f10729f7214a1c3445c76f88247edb3e33c30131ea"
   },
-  "introduces_new_conjecture": false
+  "introduces_new_conjecture": false,
+  "supplements": [
+    {
+      "title": "Weak solutions of fully clued 12 × 12 Slitherlink diagrams",
+      "path": "source/evidence/weak_12x12/",
+      "tool": "OpenAI Codex",
+      "verified": "Row reconstruction and SAT for the examples. Both census tallies share the relative family search and local enumerator.",
+      "limitations": "Computer-assisted. No archived SAT proof certificates or external peer review.",
+      "entrypoints": [
+        "python3 verify.py",
+        "python3 compare.py",
+        "sh reproduce.sh"
+      ]
+    }
+  ]
 }
