@@ -4,6 +4,8 @@
 
 The diagram with six single loops is unique up to symmetry among 12 × 12 diagrams with more than four **strong** solutions. Uniqueness fails for **weak** solutions, even if we require that at least one solution be strong.
 
+[Illustrated note (PDF, three pages)](weak-solutions.pdf) · [One-file verifier](verify.py) · [Saved counts](logs/comparison.log)
+
 ## A counterexample that can be checked on its own
 
 A diagram has 12 × 12 cells, so its grid has 13 × 13 vertices. Each digit specifies the number of selected sides of its cell. In a weak solution every vertex has degree zero or two. In a strong solution the selected edges also form a single cycle. Every strong solution counts as weak.
@@ -104,6 +106,8 @@ sh reproduce.sh
 ```
 
 The script uses a fresh temporary directory and compares the outputs with the saved logs and all 14 representative diagrams. It prints the directory so the intermediate files can be inspected. Set `CXX=g++` to use GCC and `JOBS=2` to limit the audit to two workers. The default is clang++ and six workers. The first two columns in the raw tallies are W and S, followed by the labelled and orbit counts.
+
+To rebuild the illustrated note, run `python3 make_note.py` with ReportLab installed (tested with 5.1.3). The drawings are generated from the computed edge sets. The PDF links to a fixed revision of the code and data.
 
 ## A local modification of the six-loop example
 

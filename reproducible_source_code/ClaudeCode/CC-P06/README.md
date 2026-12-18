@@ -6,7 +6,7 @@ Collection / 合集: Claude Code. First obtained / 首次得到: 2026-11-18. Arc
 
 ## Supplement on weak solutions
 
-[English note, code and verification logs](source/evidence/weak_12x12/) · [Example with five weak solutions and four single loops](source/evidence/weak_12x12/examples/example-12-5-4.txt)
+[Illustrated PDF](source/evidence/weak_12x12/weak-solutions.pdf) · [English note, code and verification logs](source/evidence/weak_12x12/) · [Example with five weak solutions and four single loops](source/evidence/weak_12x12/examples/example-12-5-4.txt)
 
 Proposition 4 counts single loops. Allowing disjoint cycles changes the answer. Up to rotations and reflections, 22,180 fully clued 12 × 12 diagrams have at least five weak solutions and at least one single loop. The supplement includes a separate check of the example using only the Python standard library. Its computations were carried out with OpenAI Codex under the author's direction.
 
