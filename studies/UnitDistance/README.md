@@ -10,7 +10,7 @@ The first construction tests how the chromatic number changes after an edge dele
 
 ### Files and data
 
-**Unit395**　[PDF](Unit395.pdf) · [Interactive HTML](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395.html) · [Unit395-proof.zip (3.4 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395-proof.zip) · [MP4 (7.3 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395-EN.mp4)
+**Unit395**　[Paper](paper/main.pdf) · [LaTeX source](paper/) · [Six-page note](Unit395.pdf) · [Interactive HTML](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395.html) · [Unit395-proof.zip (3.4 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395-proof.zip) · [MP4 (7.3 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395-EN.mp4)
 
 **Unit**　[PDF](Unit.pdf) · [Interactive HTML](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit.html) · [Unit-proof.zip (1.6 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit-proof.zip) · [MP4 (7.1 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit-EN.mp4)
 
@@ -25,6 +25,10 @@ Save the HTML file and open it in a browser. GitHub’s file view shows the sour
 A faithful unit-distance graph in the plane has 395 vertices, 787 edges, girth six and chromatic number four. Deleting any edge allows a three-coloring.
 
 **Scope**　The reference graph has 610 vertices. Minimality and priority remain open.
+
+**Manuscript**　[Read the paper](paper/main.pdf) · [TeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [Build and verification](paper/)
+
+Appendix A lists all 67 base edges and 40 ordered anchor sets. Section 2 explains how private colorings certify that each attachment is necessary. Whether a smaller cover exists for this base remains open.
 
 <a id="r035"></a>
 

@@ -15,7 +15,7 @@
 | [三种容器内的海尔布隆三角形](studies/Heilbronn/README.zh-CN.md) | 三角形内 10 个点数的公开下界得到提高。97 点时，最小三角形面积占比由 0.00057322658786 提高至 0.00058105104217，相对提高 1.365%。 | [4](studies/Heilbronn/README.zh-CN.md#r008) |
 | [四层格点与立方体中的无三点共线问题](studies/FourLayers/README.zh-CN.md) | 最多放 60 点。112 种最优排法分成 9 类，恰好只有中心 2 × 2 × 2 的 8 个位置从不出现。指定其中任意一点，最大值降为 59。 | [7](studies/FourLayers/README.zh-CN.md#r012) |
 | [等重覆盖、染色与三层格点](studies/GridCovers/README.zh-CN.md) | 每张选 20 点且无三点共线，纸张可重复。能使每格恰好出现 r 次，当且仅当 r = 5a + 18b，a、b 为非负整数。67 是最后的空缺，68 次起全可行。 | [4](studies/GridCovers/README.zh-CN.md#r030) |
-| [单位距离临界图与局部刚性](studies/UnitDistance/README.zh-CN.md) | 构造 395 点、787 边的平面忠实单位距离图，最短环长 6，恰需四色。较 Magic 在 2026 年 12 月 20 日公布的 610 点图少 215 点，降幅约 35.2%。任意删一条边可三染。 | [2](studies/UnitDistance/README.zh-CN.md#r034) |
+| [单位距离临界图与局部刚性](studies/UnitDistance/README.zh-CN.md) | 构造 395 点、787 边的平面忠实单位距离图，最短环长 6，恰需四色。较 Magic 在 2026 年 12 月 20 日公布的 610 点图少 215 点，降幅约 35.2%。任意删一条边可三染。 [英文论文](studies/UnitDistance/paper/main.pdf) · [源码](studies/UnitDistance/paper/README.zh-CN.md) | [2](studies/UnitDistance/README.zh-CN.md#r034) |
 | [七元集与奇环的三染色](studies/SevenSets/README.zh-CN.md) | 每人固定选三色之一，任意至多 2,301 个七元集总能全部避免单色。即 m(7,3) ≥ 2,302。证明把贪心失败归结为三组名单的有序链。 | [2](studies/SevenSets/README.zh-CN.md#r036) |
 | [性质 B 的有限下界](studies/PropertyB/README.zh-CN.md) | 每份 6 至 12 人时，最小反例所需名单数的下界分别提高至 71、148、308、636、1,310、2,684 和 5,500。任意 5,499 份十二人名单都能分成红蓝两队，让每份名单包含两队成员。 | [1](studies/PropertyB/README.zh-CN.md#r038) |
 | [五人名单的二染色问题](studies/FiveSets/README.zh-CN.md) | 在这组条件下，一定能分成红蓝两队，让每份名单都有两种颜色。两人同组的次数没有额外上限，两队人数可以不同。 | [13](studies/FiveSets/README.zh-CN.md#r039) |
