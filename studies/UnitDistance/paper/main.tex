@@ -1,0 +1,475 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,tikz}
+\usepackage[margin=29mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{deep}{HTML}{173A54}
+\definecolor{lake}{HTML}{006D72}
+\definecolor{rust}{HTML}{A23B18}
+\usepackage[colorlinks,linkcolor=lake,citecolor=lake,urlcolor=lake,
+  pdftitle={A 395-vertex 4-critical faithful unit-distance graph of girth six}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\itshape A 395-vertex unit-distance graph of girth six}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert_{\infty}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\GG}[1]{G_{#1}}
+\newcommand{\archive}{\href{https://raw.githubusercontent.com/ArtificialZeng/AI-Has-Taste/6f46223f8687f022177b02005b5c314b04dfdc76/studies/UnitDistance/Unit395-proof.zip}{\texttt{Unit395-proof.zip}}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A 395-vertex 4-critical faithful unit-distance\\[4pt] graph of girth six\par}
+\vspace{8pt}
+{\small Research manuscript \enspace$\cdot$\enspace 23 December 2026}
+\end{center}
+\begin{abstract}
+We construct 395 points in the Euclidean plane with exactly 787 pairs
+at unit distance. Their unit-distance graph has girth six, requires four colours,
+and becomes 3-colourable upon deletion of any edge. A 35-vertex base
+supports forty disjoint nine-cycles. Each cycle rules out a class of
+3-colourings of the base, and the forty classes cover all 48,338
+colourings up to permutation. We give an explicit description of the
+graph and a computer-assisted proof of faithful realizability. A
+blockwise inverse bound turns rational approximate coordinates into an
+existence proof and certifies infinitesimal rigidity. Three companion
+graphs have the same girth and criticality. One admits a one-dimensional
+family of faithful realizations modulo Euclidean motions.
+\end{abstract}
+
+\section{The result in context}
+A finite simple graph has a \emph{faithful unit-distance realization} if
+there is an injection $p\colon V\to\R^2$ with
+$uv\in E$ exactly when $\|p(u)-p(v)\|_2=1$. Straight edges may cross.
+The girth is the length of a shortest cycle. A graph is \emph{4-critical}
+if it has chromatic number four and every proper subgraph is
+3-colourable. Criticality refers to the abstract graph, so edge
+deletions impose no requirement on the positions of the vertices.
+
+\begin{theorem}\label{thm}
+There are connected 4-critical graphs of girth six with faithful
+unit-distance realizations having the following parameters. The last
+column gives the local dimension of the indicated realization space
+modulo Euclidean motions.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Graph & Vertices & Edges & Local dimension \\ \midrule
+$\GG{395}$ & 395 & 787 & 0 \\
+$\GG{396}$ & 396 & 789 & 0 \\
+$\GG{412}$ & 412 & 820 & 1 \\
+$\GG{422}$ & 422 & 841 & 0 \\ \bottomrule
+\end{tabular}
+\end{center}
+At girth five, Shukla~\cite{shukla} combined criticality with rigidity
+on 43 vertices. Cho, Ismailescu and Tae~\cite{cho} gave smaller
+girth-five examples and, at girth six, obtained orders 715 and 672.
+Their latter graph attaches 72 nine-cycles to a 24-vertex McGee graph.
+Magic~\cite{magic610,magic634} reported examples on 634 and 610 vertices,
+the latter using shared vertices in the attachments.
+
+We retain the disjoint nine-cycles of~\cite[Section~11]{cho}. A base with eleven more vertices allows us to save
+32 cycles, or 288 vertices, relative to the 672-vertex construction.
+The net gain is 277 vertices. Relative to the cited 610-point example
+the difference is 215 vertices. These comparisons give an upper bound
+of 395 for the minimum order. They leave its value open.
+This paper develops the four certificates released in~\cite{unit}.
+
+\newpage
+\section{An exact reduction to covering colourings}\label{sec:cover}
+Let $H$ be a connected 3-colourable graph with at least one edge.
+For each ordered quintuple $A=(a,b,c,d,e)$ of distinct vertices of $H$,
+add a fresh nine-cycle $x_0x_1\dots x_8x_0$ and one spoke from each
+$x_i$ to the vertex in position $i$ of the word
+\[
+                    w(A)=(a,b,c,d,a,b,c,d,e).
+\]
+Different cycles have no common vertices and no edges between them.
+For a list $\mathcal A$ of $t$ quintuples, write $G(H,\mathcal A)$
+for the resulting graph. It has $|V(H)|+9t$ vertices and $|E(H)|+18t$ edges.
+
+\begin{center}
+\begin{tikzpicture}[x=1.37cm,y=1cm, every node/.style={font=\small}]
+\foreach \i/\a in {0/22,1/28,2/8,3/30,4/22,5/28,6/8,7/30,8/3}{
+  \draw[gray] (\i,0)--(\i,0.94);
+  \node[draw=deep,rounded corners=2pt,fill=deep!6,minimum width=7.7mm,
+     minimum height=5.8mm] at (\i,0.94) {\a};
+}
+\draw[deep,line width=0.9pt](0,0)--(8,0);
+\draw[rust,line width=1pt,rounded corners=5pt] (8,0)--(8,-.61)
+ --(0,-.61)--(0,0);
+\foreach \i in {0,...,8}{
+ \pgfmathtruncatemacro{\idx}{35+\i}
+ \pgfmathtruncatemacro{\oddidx}{mod(\i,2)}
+ \ifnum\oddidx=0\def\ink{lake}\else\def\ink{deep}\fi
+ \node[circle,fill=\ink,text=white,inner sep=2.6pt] at (\i,0){\idx};
+}
+\end{tikzpicture}\par\vspace{4pt}
+\parbox{0.94\linewidth}{\small\textbf{Figure 1.} The first attachment of
+$\GG{395}$, unrolled. Repeated labels in the top row denote the same
+base vertex. If the five anchors have one colour, alternation forces
+vertices 35 and 43 to agree across the closing edge.}
+\end{center}
+
+A quintuple \emph{covers} a colouring of $H$ when its five entries
+receive one colour. Permuting a quintuple changes the spokes but
+preserves the colourings it covers.
+\begin{lemma}\label{extension}
+A proper 3-colouring of $H$ extends to a proper 3-colouring of
+$G(H,\mathcal A)$ if and only if no quintuple covers it.
+\end{lemma}
+\begin{proof}
+Each cycle vertex has a list of the two colours different from its
+anchor's colour. Identical lists around an odd cycle preclude a
+colouring. Otherwise adjacent vertices have different lists. Rotate
+and orient the cycle so that these are $x_0$ and $x_8$. Give $x_0$
+a colour in its list absent from the list of $x_8$. In order,
+give each subsequent vertex a listed colour different from its
+predecessor's. At $x_8$ either listed colour differs from the colour
+of $x_0$. The cycles can be treated separately.
+\end{proof}
+
+\begin{proposition}\label{private}
+If $\mathcal A$ covers all proper 3-colourings of $H$, then
+$\chi(G(H,\mathcal A))=4$. For any one attachment, the following
+conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item Some base colouring is covered by this attachment alone.
+\item Deleting any one of its eighteen edges permits a 3-colouring.
+\item Deleting at least one of its eighteen edges permits a 3-colouring.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Lemma~\ref{extension} rules out three colours. Four suffice by colouring
+$H$ first and then each new vertex greedily, since it has degree three.
+Given a colouring as in (1), extend it to all other cycles.
+Deleting a cycle edge leaves a path on which the two available colours
+alternate. Deleting a spoke lets its endpoint take the common anchor
+colour while the remaining path alternates. This proves (2), which
+implies (3). In (3) the restriction to $H$ must evade every intact
+attachment by Lemma~\ref{extension}. The cover property forces (1).
+\end{proof}
+
+\newpage
+\section{Finite checks for the four constructions}\label{sec:finite}
+Appendix~\ref{app:data} specifies the entire abstract graph $\GG{395}$.
+The other three graphs follow the same rule with the lists in their
+respective \code{certificate.json} files. The checks below use these
+lists directly. The following are the finite data of the proof,
+as reported in~\cite{unit}. Section~\ref{sec:audit} identifies the
+files and how to check them.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & $|V(H)|$ & $|E(H)|$ & $t$ & Base colourings & Uncovered & Deletions \\ \midrule
+$\GG{395}$ & 35 & 67 & 40 & 48,338 & 0 & 787 \\
+$\GG{396}$ & 36 & 69 & 40 & 45,918 & 0 & 789 \\
+$\GG{412}$ & 34 & 64 & 42 & 33,932 & 0 & 820 \\
+$\GG{422}$ & 35 & 67 & 43 & 42,282 & 0 & 841 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Enumeration.}
+Fix the ends of the first base edge, in order, to colours 0 and 1.
+Each orbit of proper 3-colourings under permutation of the three
+colours then has exactly one representative, since the images of
+two distinct colours determine the permutation. Order the remaining
+vertices by repeatedly taking a vertex with most neighbours already
+ordered, breaking ties by larger degree and then smaller label.
+At depth $i$, try each colour absent from the earlier neighbours of
+the next vertex. Induction on the depth proves that this visits each
+proper normalized colouring exactly once. At a leaf, count the
+quintuples contained in any one of the three colour classes.
+
+For example, the full distribution for the smallest graph is
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Covering quintuples & 0 & 1 & 2 & 3 & 4 & 5 & $\geq 6$ \\ \midrule
+Colourings of $H$ & 0 & 11,644 & 15,533 & 11,367 & 7,307 & 2,145 & 342 \\ \bottomrule
+\end{tabular}
+\end{center}
+In particular, the five labels in a quintuple are tested for equality
+of colours, with no restriction on which of the three colours occurs.
+The nonempty enumerations and zero uncovered counts establish
+chromatic number four by Proposition~\ref{private}.
+
+\paragraph{Girth and connectivity.}
+The checker rejects loops, multiple edges and disconnected graphs.
+From each root $s$ it forms a breadth-first tree, with depths $d_s$.
+For every non-tree edge $uv$, record $d_s(u)+d_s(v)+1$. Removing the
+common prefix of the two tree paths gives a simple cycle no longer
+than this number. Conversely, root the tree on a shortest cycle.
+At least one edge of that cycle is a non-tree edge. The two arcs
+from the root to its endpoints avoiding this edge have total length
+equal to the girth minus one. The tree distances can only be smaller
+or equal. Thus the minimum recorded number is the girth. It is six
+in all four cases. One cycle in $\GG{395}$ is
+$2,18,0,3,34,28,2$.
+
+\paragraph{Every edge is necessary.}
+For each edge $uv$ the certificate supplies a string in
+$\{0,1,2\}^{|V|}$. The verifier checks that the list of target edges
+agrees with the constructed edge list and that exactly $uv$ is
+monochromatic in the corresponding string. This includes every
+\emph{base} edge, which Proposition~\ref{private} does not address.
+A proper subgraph omits an edge, since there are no isolated vertices.
+Restricting the corresponding string proves 3-colourability. Moreover,
+each attachment has a private base colouring by the proposition.
+This proves irredundancy of the displayed cover. A different cover
+could still be smaller.
+
+\newpage
+\section{Certifying an exact realization}\label{sec:geom}
+A numerical drawing alone cannot establish that even one distance
+equals one. We give a single argument for all four integer certificates.
+Use the maximum norm on coordinate vectors and the maximum absolute
+row sum on matrices. The Euclidean norm occurs only in distances.
+
+\subsection{A square subsystem and its inverse}
+For each edge $uv$ put $F_{uv}(p)=\|p_u-p_v\|_2^2-1$.
+The flattened centre $c$ is the vector of integers \code{centers}
+divided by $S=10^{54}$. Hold the base coordinates outside
+\code{free\_columns} at their centres. The selected base columns number
+$|E(H)|$. Each cycle contributes eighteen coordinates, nine cycle
+edges and nine spokes. Thus, in the selected variables, $F$ is square.
+Write $c$ also for the restricted centre. Ordering rows and columns by
+block gives
+\[
+ J=DF(c)=
+ \begin{pmatrix}
+ J_0 & 0 & 0 & \cdots & 0\\
+ C_1 & J_1 & 0 & \cdots & 0\\
+ C_2 & 0 & J_2 & \cdots & 0\\
+ \vdots & \vdots & \vdots & \ddots & \vdots\\
+ C_t & 0 & 0 & \cdots & J_t
+ \end{pmatrix}.
+\]
+Only the spoke equations couple an attachment to the base.
+In the row for $uv$, the derivative in the two columns of $u$ is
+$2(p_u-p_v)$ and that for $v$ is its negative, before restricting
+columns. This determines the matrix from the centre and the graph.
+
+For each diagonal block take the corresponding integer matrix in
+\code{inverses} divided by $D=10^{16}$ as a rational preconditioner
+$R_i$. The checker establishes
+\[
+ \delta_i=\norm{I-R_iJ_i}<1,\qquad
+ B_i=\left\lceil\frac{\norm{R_i}}{1-\delta_i}\right\rceil .
+\]
+The Neumann series for $(R_iJ_i)^{-1}$ proves that $J_i$ is invertible
+and $\norm{J_i^{-1}}\le B_i$. For $Jz=y$ with $\norm{y}\le 1$,
+solve first for $z_0$ and then use $J_i z_i=y_i-C_i z_0$. Hence
+\begin{equation}\label{eq:B}
+ \norm{J^{-1}}\le B=\max\bigl\{B_0,\,
+   \max_{1\le i\le t}\lceil B_i(1+\gamma_i B_0)\rceil\bigr\},
+\end{equation}
+where $\gamma_i$ bounds $\norm{C_i}$. The implementation retains
+derivatives in the fixed base columns when computing $\gamma_i$,
+which can only increase the row sums.
+
+\subsection{A contraction on a rational box}
+Let $r=10^{-20}$ and $\varepsilon=\norm{F(c)}$. For $\norm{h}\le r$,
+insert zero perturbations in fixed columns. Each component of $h_u-h_v$
+has absolute value at most $2r$. The remainder in the $uv$ equation
+is $\|h_u-h_v\|_2^2$ and there are at most four nonzero derivative
+entries in a row, each changing by at most $4r$. Consequently
+\[
+ \norm{F(c+h)-F(c)-Jh}\le 8r^2,\qquad
+ \norm{DF(c+h)-J}\le16r .
+\]
+For $T(x)=x-J^{-1}F(x)$ these bounds give
+$\norm{T(c+h)-c}\le B(\varepsilon+8r^2)$ and
+$\norm{DT(c+h)}\le16Br$. It suffices to check
+\begin{equation}\label{eq:tests}
+        B(\varepsilon+8r^2)<r,\qquad 16Br<1 .
+\end{equation}
+
+\newpage
+\subsection{Separation, rank and local motion}
+The bounds from~\cite{unit} are displayed below. For each graph
+$\varepsilon<10^{-53}$. The checks use rational comparisons before
+any rounding of diagnostics.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Graph & $B_0$ & $B$ & Upper bound on $16Br$ & Pairs examined \\ \midrule
+$\GG{395}$ &516 & 2,414,149 & $10^{-12}$ & 77,815 \\
+$\GG{396}$ &227 & 34,675 & $10^{-14}$ & 78,210 \\
+$\GG{412}$ &63 & 7,614 & $10^{-14}$ & 84,666 \\
+$\GG{422}$ &109 & 346,112 & $10^{-13}$ & 88,831 \\ \bottomrule
+\end{tabular}
+\end{center}
+The closed box is complete. By~\eqref{eq:tests}, $T$ maps it to itself
+and is a strict contraction, using the derivative bound on each line
+segment in the box. Its unique fixed point in these selected coordinates
+satisfies $F=0$, since $J$ is invertible. Uniqueness here concerns only
+this box with the other coordinates fixed.
+
+\paragraph{Excluding collisions and extra edges.}
+For any pair let $(u,v)$ be its displacement at the centre and put
+$L=u^2+v^2$. Throughout the box the squared distance differs from
+$L$ by at most
+\[
+             \Delta=4r(|u|+|v|)+8r^2 .
+\]
+The certificate checks $L>\Delta$ on every pair and
+$|L-1|>\Delta$ on every nonedge. This covers pairs in different
+attachments as well as pairs inside a single block. In detail, write
+$(u,v)=(a/S,b/S)$ and $Q=1/r$. Then the two left sides after clearing
+denominators are $(a^2+b^2)Q^2$ and $|a^2+b^2-S^2|Q^2$, respectively.
+Both are compared with the same integer
+$4SQ(|a|+|b|)+8S^2$. Thus the fixed point is injective and its
+unit-distance graph has exactly the specified edge set.
+
+\paragraph{Allowing all coordinates to move.}
+At the fixed point $p$, the selected minor is nonsingular because
+$\norm{J^{-1}(DF(p)-J)}\le16Br<1$. The derivative in all $2|V|$
+coordinates therefore has full row rank $|E|$. The implicit function
+theorem gives a smooth local realization manifold of dimension
+$2|V|-|E|$. Distinctness and the finitely many strict nonedge
+conditions persist in a neighbourhood. A translation fixes one endpoint
+of an edge at the origin and a rotation puts its other endpoint on the
+positive horizontal axis. These remove three independent parameters.
+Reflections add no continuous parameter. In particular $\GG{412}$
+has a genuine local flex, while for each of the other three realizations
+the only infinitesimal motions are Euclidean.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm}]
+Section~\ref{sec:finite} establishes the abstract graph properties.
+The contraction and pair tests realize the very same edge lists
+faithfully. Substituting the orders and sizes in $2|V|-|E|-3$ gives
+the stated local dimensions.
+\end{proof}
+
+\paragraph{Scope.}
+The dimension statement concerns the realizations in the certified
+boxes. It does not classify other realizations. Nor does criticality
+imply minimum order among all graphs satisfying the theorem.
+
+\newpage
+\section{Discovery and reproducibility}\label{sec:audit}
+\paragraph{Search.}
+The search described in~\cite{unit} favoured dense bases of girth at
+least six with short odd cycles. For each candidate base, the search
+represented a five-set by the normalized colourings on which it is
+monochromatic. Weighted greedy selection followed by exchanges
+penalized uncovered colourings. The bases for $\GG{395}$ and
+$\GG{396}$ came from adding two adjacent vertices to bases of orders
+33 and 34, respectively, each new vertex having two old neighbours.
+The search for a realization used numerical least squares, pivoted QR
+to select base columns, and a closure problem in nine angles for
+each attachment. The verification uses only the resulting certificates.
+
+\paragraph{Data.}
+Download \archive{} from the frozen revision of~\cite{unit}.
+The archive has SHA-256 digest
+\begin{center}
+\small\code{37b023dcde1f9b41e29dd44f00ff05c137ce315b85cc86c415342f7345f59cb9}
+\end{center}
+From the extracted directory containing \code{check\_all.py}, run
+\begin{center}\code{python3 check\_all.py}\end{center}
+Python 3.9 or later with the standard library suffices. The manifest
+checks file integrity. The mathematical checks then proceed separately.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item In each graph directory, \code{certificate.json} stores the fields
+\code{base\_order}, \code{base\_edges}, \code{anchors}, the coordinate
+and inverse data, the selected columns and the three scales.
+Coordinates are in the order $(x_0,y_0,x_1,y_1,\ldots)$.
+\item \code{verify.py} reconstructs the graph, enumerates the base
+colourings, checks girth, and performs the integer tests of
+Section~\ref{sec:geom}. \code{edgecheck.py} checks the deletion
+strings in \code{delete-one.txt} and the SAT input. Vertex labels in
+\code{graph.edge} start at one. The JSON and deletion files start at zero.
+\item \code{hn\_audit.py} and \code{hn\_referee.py} give additional
+internal checks on the same data. The optional \code{discovery}
+directory is unnecessary for verification.
+\end{itemize}
+
+\paragraph{Optional formal check.}
+With Lean 4.32.2, run \code{lean formal/Proof.lean} from the same
+directory. The file builds a Boolean formula for 3-colourability from
+each edge list and checks an LRAT refutation using Lean's standard
+library. It also checks the girth, a 4-colouring and the deletion
+witnesses. This route trusts native evaluation via \code{native\_decide}.
+The real-coordinate argument and the deduction for arbitrary proper
+subgraphs lie outside those Lean statements.
+
+\paragraph{Provenance.}
+The original project credits Codex with finding the four base graphs
+and covers, constructing the certificates and writing the primary
+checks. Gemini, accessed through
+\href{https://github.com/hejingzhouai/geminidock}{GeminiDock}, explored
+other bases and produced additional checks. This manuscript reorganizes
+the released evidence. Both implementations use the same inputs, and
+no external replication or priority determination is claimed.
+
+\paragraph{Open question.}
+For the 35-vertex base below, what is the fewest distinct five-sets
+covering every proper 3-colouring if each five-set has an ordering
+whose attachment preserves girth six? Even a smaller abstract cover
+would require a separate geometric certificate.
+
+\newpage
+\appendix
+\section{The graph on 395 vertices}\label{app:data}
+The following data are transcribed from the \code{G395} certificate
+in~\cite{unit}. Each parenthesized pair is one base edge on vertices
+$0,\ldots,34$. Read across rows, beginning with $(0,3)$.
+\begin{center}
+\small
+\begin{tabular}{@{}cccccccc@{}}\toprule
+$(0,3)$ & $(2,6)$ & $(5,7)$ & $(6,8)$ & $(4,9)$ & $(2,11)$ & $(4,11)$ & $(5,11)$ \\
+$(3,12)$ & $(4,12)$ & $(10,13)$ & $(1,14)$ & $(8,14)$ & $(3,15)$ & $(5,15)$ & $(8,15)$ \\
+$(10,15)$ & $(11,16)$ & $(10,17)$ & $(16,17)$ & $(0,18)$ & $(2,18)$ & $(9,20)$ & $(10,20)$ \\
+$(16,21)$ & $(4,22)$ & $(13,22)$ & $(14,22)$ & $(7,23)$ & $(19,23)$ & $(20,23)$ & $(0,24)$ \\
+$(9,24)$ & $(0,25)$ & $(14,25)$ & $(16,25)$ & $(23,25)$ & $(8,26)$ & $(9,26)$ & $(21,26)$ \\
+$(6,27)$ & $(13,27)$ & $(19,27)$ & $(24,27)$ & $(1,28)$ & $(2,28)$ & $(20,28)$ & $(6,29)$ \\
+$(7,29)$ & $(12,29)$ & $(17,29)$ & $(1,30)$ & $(5,30)$ & $(24,30)$ & $(1,31)$ & $(12,31)$ \\
+$(19,31)$ & $(21,31)$ & $(7,32)$ & $(13,32)$ & $(18,32)$ & $(21,32)$ & $(17,33)$ & $(19,33)$ \\
+$(3,34)$ & $(28,34)$ & $(33,34)$ \\
+\bottomrule\end{tabular}
+\end{center}
+The following rows give the forty ordered quintuples in reading order.
+For quintuple number $j$, starting at zero, label its nine new vertices
+$35+9j+i$ for $0\le i\le 8$. Join consecutive labels cyclically within
+this block and add the spokes of Section~\ref{sec:cover}. There are no
+further edges.
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}\toprule
+$(22,28,8,30,3)$ & $(24,33,5,31,10)$ & $(25,9,18,27,28)$ & $(21,14,12,28,0)$ \\
+$(5,14,3,26,28)$ & $(9,19,11,13,25)$ & $(1,6,25,26,11)$ & $(25,15,18,34,6)$ \\
+$(26,0,4,30,2)$ & $(13,12,18,34,11)$ & $(22,20,12,24,15)$ & $(3,20,8,13,1)$ \\
+$(2,25,4,21,3)$ & $(12,27,1,23,2)$ & $(2,14,29,15,31)$ & $(5,9,2,22,0)$ \\
+$(0,21,14,11,13)$ & $(2,9,16,22,23)$ & $(3,9,29,11,27)$ & $(6,9,15,21,0)$ \\
+$(13,1,4,25,2)$ & $(24,23,4,28,16)$ & $(13,9,15,28,12)$ & $(7,2,12,16,34)$ \\
+$(11,20,12,26,1)$ & $(6,10,14,33,32)$ & $(10,7,8,12,25)$ & $(6,4,18,16,3)$ \\
+$(22,0,10,34,16)$ & $(21,20,18,34,24)$ & $(6,9,7,22,21)$ & $(0,8,23,1,10)$ \\
+$(2,13,8,24,21)$ & $(5,12,8,34,9)$ & $(20,22,34,27,12)$ & $(30,20,14,34,4)$ \\
+$(22,31,10,30,3)$ & $(13,31,18,26,3)$ & $(15,25,12,18,22)$ & $(17,4,19,18,1)$ \\
+\bottomrule\end{tabular}
+\end{center}
+For example, the first cycle has spokes to the sequence
+$(22,28,8,30,22,28,8,30,3)$. A reader can reconstruct the graph and
+test its combinatorial properties directly from this page. The rational
+centres and preconditioners used for the geometric proof are distributed
+in the archive linked in Section~\ref{sec:audit}.
+
+\begingroup\small
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{document}

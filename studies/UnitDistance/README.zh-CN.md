@@ -10,7 +10,7 @@
 
 ### 文件与数据
 
-**Unit395**　[PDF](Unit395.pdf) · [离线图解](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395.html) · [Unit395-proof.zip (3.4 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395-proof.zip) · [MP4 (7.3 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395-ZH.mp4)
+**Unit395**　[英文论文](paper/main.pdf) · [LaTeX 源码](paper/README.zh-CN.md) · [六页笔记](Unit395.pdf) · [离线图解](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395.html) · [Unit395-proof.zip (3.4 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395-proof.zip) · [MP4 (7.3 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit395-ZH.mp4)
 
 **Unit**　[PDF](Unit.pdf) · [离线图解](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit.html) · [Unit-proof.zip (1.6 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit-proof.zip) · [MP4 (7.0 MB)](https://github.com/ArtificialZeng/AI-Has-Taste/raw/refs/heads/main/studies/UnitDistance/Unit-ZH.mp4)
 
@@ -25,6 +25,10 @@
 构造 395 点、787 边的平面忠实单位距离图，最短环长 6，恰需四色。较 Magic 在 2026 年 12 月 20 日公布的 610 点图少 215 点，降幅约 35.2%。任意删一条边可三染。
 
 **适用范围**　比较对象为指定的 610 点图。最小值和首创性待核。删除只放宽染色约束。没有解决整个平面的色数。
+
+**英文论文草稿**　[全文](paper/main.pdf) · [主文件](paper/main.tex) · [参考文献](paper/refs.bib) · [构建和核验](paper/README.zh-CN.md)
+
+附录 A 完整列出 35 点底图的 67 条边和 40 组有序锚点。第 2 节说明各组锚点与删边染色的关系。现有 40 组各自不可删，能否换成更小的覆盖仍待研究。
 
 <a id="r035"></a>
 
