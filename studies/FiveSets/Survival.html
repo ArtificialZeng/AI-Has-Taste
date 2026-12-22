@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21 人分队实验 · 37 份名单</title>
+<style>
+*{box-sizing:border-box}body{--ink:#112f36;--paper:#fafaf7;--red:#b83228;--blue:#2157ac;--accent:#006353;margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft Yahei',sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1200px,95%);margin:auto;padding:18px 14px 42px}header,.tools,.line,.facts,.tabs,.legend{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{padding-bottom:12px;border-bottom:2px solid var(--ink);font-weight:700}small{font-size:12px;color:#52676a}a{color:var(--accent);text-underline-offset:3px}h1{font-size:clamp(29px,4vw,47px);line-height:1.25;letter-spacing:-1.2px;margin:20px 0 10px}p{margin:8px 0 12px}h2{font-size:19px;margin:0}button,select{font:inherit;color:inherit;background:white;border:1px solid #c6d4d0;border-radius:7px;cursor:pointer;padding:6px 12px}button:hover,select:hover{border-color:#122f35}button:focus-visible,select:focus-visible{outline:3px solid #da8c12;outline-offset:2px}button[aria-pressed=true],.solid{background:var(--ink);color:white;border-color:var(--ink)}.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:26px;margin:22px 0 15px}aside{display:flex;flex-direction:column;gap:18px}.box{background:white;padding:17px 18px;border:1px solid #d9e1dd;border-radius:13px}article{min-width:0}#people{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:14px 0}#people button{aspect-ratio:1;color:white;padding:0;position:relative;font-weight:650;font-size:16px;line-height:1;border:2px solid transparent}#people button.b,.b{background:var(--blue);border-radius:27%}#people button.r,.r{background:var(--red);border-radius:100%}#people button:hover{border-color:var(--ink)}.legend{font-size:13px;justify-content:flex-start;gap:15px}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:11px;height:11px;display:inline-block}.tools button{font-size:14px;padding:6px 10px;flex-grow:1}.score{font-size:29px;line-height:1.2;font-weight:800;color:var(--accent)}#notice{background:#e6f3ed;border-left:3px solid var(--accent);padding:9px 13px;font-size:14px;margin:13px 0}#notice.bad{background:#fff1dd;border-color:#ba7210}#rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.row{background:white;border:1px solid #dce3e1;border-radius:8px;display:flex;align-items:center;justify-content:space-around;gap:3px;padding:9px 6px;min-width:0}.row b{color:#718585;font-size:11px;min-width:17px;letter-spacing:.25px}.row span{display:grid;place-items:center;width:clamp(21px,2.05vw,26px);aspect-ratio:1;line-height:1;color:white;font-weight:650;font-size:12px}.row.focus{border-color:#05866c;box-shadow:0 0 0 1px #05866c}.row.bad{border-color:#bb6511;background:#ffebc6}.row span.new{outline:2px solid #d48a14;outline-offset:1px}.count{font-size:27px;color:var(--accent);font-weight:800}.chips{font-size:13px;display:flex;gap:8px;flex-wrap:wrap}.chips span{padding:3px 10px;background:#e5eeec;border-radius:5px}.hint{font-size:14px;color:#40575a}details{border-top:1px solid #c5d2d0;margin-top:14px;padding:11px 0 0}summary{cursor:pointer;font-weight:bold}.fine{border-top:1px solid #c5d2d0;margin-top:24px;padding-top:12px;font-size:13px;color:#536a6b}.tabs button{font-size:14px}.k{font-size:13px;letter-spacing:1px;color:var(--accent)}#pairbox{display:flex;gap:9px;flex-wrap:wrap}#pairbox .row{width:159px;flex-grow:1}#pairbox .row span{width:22px}
+@media(max-width:1150px){#rows{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:340px minmax(0,1fr);gap:18px}}
+@media(max-width:930px){#rows{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:730px){main{padding:14px 7px}.grid{grid-template-columns:1fr;gap:16px}.more{order:3}aside{display:contents}article{order:2}#people button{max-width:54px}.box{padding:14px}.row{padding:7px 4px;gap:2px}.row span{width:min(6vw,25px)}#rows{gap:6px}.line{gap:4px}.row b{min-width:15px;font-size:10px}.chips{font-size:12px}.chips span{padding:4px 6px}.tabs{gap:4px}.tabs button{padding:4px 7px}h1{letter-spacing:-.4px}#pairbox .row{max-width:208px}}
+@media(max-width:360px){.row span{font-size:10px;width:18px}.row b{min-width:13px}.tools button{padding:6px;font-size:13px}}
+</style><main>
+<header><span class="k">组合数学　/　五人名单实验</span><div class="tabs"><button id="mode37">37 份</button><button id="mode38">38 份</button></div></header>
+<h1>同一个人只能选一队。<br>每份名单都能有两队吗？</h1>
+<p>红蓝分队。这里有 21 人，任意两人都一起上过榜，最多两次。换一个人的队色，所有出现这个人的名单都会一起变。</p>
+<div class="chips" id="chips"></div>
+<div class="grid"><aside>
+<section class="box"><div class="line"><h2>点击编号换队</h2><small>共 21 人</small></div>
+<div id="people"></div><div class="legend"><span><i class="r"></i><strong id="rnum"></strong></span><span><i class="b"></i><strong id="bnum"></strong></span></div>
+<p class="hint">圆形代表红队，方形代表蓝队。可以先清空蓝队，再尝试自己分。</p>
+<div class="tools"><button id="reset">全选红队</button><button id="shuffle">随机分队</button><button id="answer" class="solid">显示一解</button></div></section>
+<section class="box more"><h2>四人相同，只换一人</h2><p class="hint">选一对名单。金色圈标出换掉的人。</p><select id="pair" aria-label="选择重合四人的两份名单"></select><p id="pairbox"></p><div id="explain" class="hint"></div></section>
+<section class="box more"><h2>这组名单有多少种解？</h2><div class="count" id="count"></div><div class="hint" id="detail"></div><button style="margin-top:10px" id="recheck">本机重算全部分法</button><div id="report" aria-live="polite" class="hint"></div></section>
+</aside><article>
+<div class="line"><h2>两队都在的名单</h2><span class="score" id="score"></span></div>
+<div id="notice" role="status"></div><div id="rows"></div>
+<details open><summary>这组例子能说明什么？</summary><p id="theorem"></p><p class="hint">这里统计的是两个人共同上榜的次数。一对名单可以有四个人相同。没有「每两人都共同出现一两次」这个条件，一般的 37 份名单问题仍待解决。</p></details>
+<details><summary>名单是怎么构造的？</summary><p>先写下 1、2、5、15、17。所有编号同时加 1，超过 21 从 1 开始，重复得到 21 份名单。任意两人恰好共同出现一次。</p><p id="perm"></p></details>
+</article></div>
+<div class="fine">研究草稿 · 等待外部复核　<a href="Survival.pdf">阅读证明</a>　<a id="pack" href="Survival-proof.zip">下载复算包</a></div></main>
+<script>
+const data={"37": {"rows": [[1, 2, 5, 15, 17], [2, 3, 6, 16, 18], [3, 4, 7, 17, 19], [4, 5, 8, 18, 20], [5, 6, 9, 19, 21], [1, 6, 7, 10, 20], [2, 7, 8, 11, 21], [1, 3, 8, 9, 12], [2, 4, 9, 10, 13], [3, 5, 10, 11, 14], [4, 6, 11, 12, 15], [5, 7, 12, 13, 16], [6, 8, 13, 14, 17], [7, 9, 14, 15, 18], [8, 10, 15, 16, 19], [9, 11, 16, 17, 20], [10, 12, 17, 18, 21], [1, 11, 13, 18, 19], [2, 12, 14, 19, 20], [3, 13, 15, 20, 21], [1, 4, 14, 16, 21], [3, 5, 6, 16, 18], [1, 3, 4, 7, 19], [4, 8, 15, 18, 20], [6, 9, 15, 19, 21], [2, 6, 7, 10, 20], [5, 7, 8, 11, 21], [2, 3, 8, 9, 12], [4, 5, 9, 10, 13], [3, 10, 11, 14, 15], [4, 6, 11, 12, 17], [7, 12, 13, 15, 16], [1, 6, 8, 13, 14], [7, 9, 14, 17, 18], [8, 10, 16, 17, 19], [1, 9, 11, 16, 20], [1, 10, 12, 18, 21]], "red": [1, 5, 6, 7, 8, 9, 10, 12, 15, 17], "valid": 89800, "balanced": 57111, "thin": 8}, "38": {"rows": [[1, 2, 5, 15, 17], [2, 3, 6, 16, 18], [3, 4, 7, 17, 19], [4, 5, 8, 18, 20], [5, 6, 9, 19, 21], [1, 6, 7, 10, 20], [2, 7, 8, 11, 21], [1, 3, 8, 9, 12], [2, 4, 9, 10, 13], [3, 5, 10, 11, 14], [4, 6, 11, 12, 15], [5, 7, 12, 13, 16], [6, 8, 13, 14, 17], [7, 9, 14, 15, 18], [8, 10, 15, 16, 19], [9, 11, 16, 17, 20], [10, 12, 17, 18, 21], [1, 11, 13, 18, 19], [2, 12, 14, 19, 20], [3, 13, 15, 20, 21], [1, 4, 14, 16, 21], [3, 5, 6, 16, 18], [1, 3, 4, 7, 19], [4, 8, 15, 18, 20], [6, 9, 15, 19, 21], [2, 6, 7, 10, 20], [5, 7, 8, 11, 21], [2, 3, 8, 9, 12], [4, 5, 9, 10, 13], [3, 10, 11, 14, 15], [4, 6, 11, 12, 17], [7, 12, 13, 15, 16], [1, 6, 8, 13, 14], [7, 9, 14, 17, 18], [8, 10, 16, 17, 19], [1, 9, 11, 16, 20], [1, 10, 12, 18, 21], [2, 11, 13, 18, 19]], "red": [1, 2, 6, 7, 8, 9, 10, 11, 15, 18], "valid": 84496, "balanced": 54052, "thin": 9}},el=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0')
+let m,rows,red,current,job=0
+function choose(n){
+ m=n;rows=data[m].rows;current=1;job++;el('report').textContent='';el('recheck').disabled=false
+ for(let k of [37,38])el('mode'+k).setAttribute('aria-pressed',String(k==m))
+ el('pair').innerHTML=Array.from({length:m-21},(_,i)=>'<option value="'+(i+1)+'">第 '+(i+2)+' 份与第 '+(i+22)+' 份</option>').join('')
+ el('count').textContent=data[m].valid.toLocaleString('en-US')+' 种'
+ el('detail').textContent='整队互换颜色算同一种。其中 '+data[m].balanced.toLocaleString('en-US')+' 种把两队分成 10 人和 11 人。这个数字只适用于眼前这组名单。'
+ el('perm').textContent='再把 1 → 2 → 5 → 15 → 17 → 1 循环替换一次，其余编号不变。取替换后的第 2 至第 '+(m-20)+' 份，加入原来的 21 份名单。'
+ el('theorem').textContent=m==37?'对任何 37 份不同的五人名单，只要任意两人共同上榜 1 次或 2 次，就一定能分队。网页展示其中一个例子，证明见文末链接。':'38 份名单时，在每两人共同上榜 1 次或 2 次的条件下，21、22、25、26、27 人已有证明。23 人和 24 人还没有通过本次核验。'
+ let cnt={};for(let r of rows)for(let i=0;i<5;i++)for(let j=0;j<i;j++){let k=r[i]+','+r[j];cnt[k]=(cnt[k]||0)+1}
+ let V=Object.values(cnt)
+ el('chips').innerHTML=['21 人 · '+m+' 份名单',V.filter(x=>x==1).length+' 对人同组一次',V.filter(x=>x==2).length+' 对人同组两次',(m-21)+' 对名单重合四人'].map(s=>'<span>'+s+'</span>').join('')
+ solution()
+}
+function solution(){red=new Set(data[m].red);draw()}
+function item(i,cmp=false){
+ let r=rows[i],a=r.filter(x=>red.has(x)).length,ok=a>0&&a<5,sel=i==current||i==current+20
+ let html=r.map(x=>'<span class="'+(red.has(x)?'r':'b')+(cmp&&!rows[i==current?i+20:i-20].includes(x)?' new':'')+'">'+x+'</span>').join('')
+ return '<div class="row'+(sel?' focus':'')+(ok?'':' bad')+'" aria-label="第'+(i+1)+'份，红队'+a+'人，蓝队'+(5-a)+'人"><b>'+pad(i+1)+'</b>'+html+'</div>'
+}
+function draw(){
+ el('rnum').textContent='红队 '+red.size+' 人';el('bnum').textContent='蓝队 '+(21-red.size)+' 人'
+ for(let x=1;x<=21;x++){let b=el('p'+x);b.className=red.has(x)?'r':'b';b.setAttribute('aria-label',x+' 号，'+(red.has(x)?'红队':'蓝队')+'，点击换队')}
+ el('rows').innerHTML=rows.map((r,i)=>item(i)).join('')
+ let bad=document.querySelectorAll('#rows .bad').length
+ el('score').textContent=(m-bad)+' / '+m;el('notice').className=bad?'bad':''
+ el('notice').textContent=bad?'还有 '+bad+' 份名单只有一种颜色，已用浅黄色标出。':'分队成功。每份名单都至少有一名红队成员和一名蓝队成员。'
+ el('pairbox').innerHTML=item(current,true)+item(current+20,true)
+ let a=rows[current],b=rows[current+20]
+ el('explain').textContent='前后两份名单都出现了 '+a.filter(x=>b.includes(x)).join('、')+' 号。'+a.find(x=>!b.includes(x))+' 号换成了 '+b.find(x=>!a.includes(x))+' 号。'
+}
+for(let i=1;i<=21;i++){let b=document.createElement('button');b.textContent=i;b.id='p'+i;b.onclick=()=>{red.has(i)?red.delete(i):red.add(i);draw()};el('people').appendChild(b)}
+el('mode37').onclick=()=>choose(37);el('mode38').onclick=()=>choose(38)
+el('reset').onclick=()=>{red=new Set(Array.from({length:21},(_,i)=>i+1));draw()}
+el('shuffle').onclick=()=>{red=new Set(Array.from({length:21},(_,i)=>i+1).filter(()=>Math.random()<.5));draw()}
+el('answer').onclick=solution;el('pair').onchange=e=>{current=Number(e.target.value);draw()}
+el('recheck').onclick=()=>{
+ const id=++job,mask=rows.map(r=>r.reduce((s,x)=>s|(1<<(x-1)),0));let x=1,c=0,d=0
+ el('recheck').disabled=true
+ function step(){
+ if(job!=id)return
+ const end=Math.min(1<<21,x+131072)
+ for(;x<end;x+=2){
+ let valid=true;for(let z of mask){let a=x&z;if(a==0||a==z){valid=false;break}}
+ if(valid){c++;let sz=0;for(let v=x;v;v&=v-1)sz++;if(sz==10||sz==11)d++}
+ }
+ if(x<1<<21){el('report').textContent='已查 '+((x-1)/2).toLocaleString('en-US')+' 种';requestAnimationFrame(step)}
+ else{el('report').textContent='固定 1 号在红队，核对 1,048,576 种分法。有效 '+c.toLocaleString('en-US')+' 种，其中人数相差一人的有 '+d.toLocaleString('en-US')+' 种。'+(c==data[m].valid&&d==data[m].balanced?'两项均吻合。':'请复查。');el('recheck').disabled=false}
+ }
+ step()
+}
+choose(37)
+</script></html>
