@@ -1,0 +1,23 @@
+[compile] Compiled 4 C++ price generators in 2.78s
+[table] piv23(H=4, cap=9): 426 entries in 6.88s
+[table] One-end(H=4, cap=10) + exact IE(7,3)=3756954: 39 entries in 7.29s
+[table] piv23_2plus1(H=4, D<=15, cap=7): 1187 entries in 9.56s
+[table] piv23_u4(d<=10, g=3, 2+1, cap=10): 346 entries in 0.71s
+[rows] Built 2186 admissible 2+1 rows (H=4, D<=15, r=19)
+[check] All reusable fast 2+1 duals verified (exact integer).
+[init] Class B total 4-pair degree pairs: 35
+[stage1] Round 1: VERIFIED elimination of 27 pairs -> 8 left: [(12, 12), (13, 13), (14, 12), (14, 13), (14, 14), (15, 13), (15, 14), (15, 15)]
+[stage1] Round 2: VERIFIED elimination of 4 pairs -> 4 left: [(12, 12), (13, 13), (14, 14), (15, 15)]
+[stage2] (15,15) One-end VERIFIED: 99213973000 / 100000000000 < 1 (surv_du=16) -> 3 left: [(12, 12), (13, 13), (14, 14)]
+[stage3] Prep (12,12) VERIFIED: every v != x,z has d<=10, u,w<=3 (unique 4-pair, g=3)
+[stage3] (12,12) Round 1: VERIFIED 105 -> 24
+[stage3] (12,12) Round 2: VERIFIED 24 -> 20
+[stage3] (12,12) Round 3: VERIFIED 20 -> 6
+[stage3] (12,12) Round 4: VERIFIED 6 -> 0
+[stage3] (12,12) ELIMINATED -> 2 left: [(13, 13), (14, 14)]
+[stage4] (13,13) VERIFIED: every v != x,z has d<=10, u,w<=3 (unique 4-pair, g=3)
+[stage4] (14,14) VERIFIED: every v != x,z has d<=10, u,w<=3 (unique 4-pair, g=3)
+
+ALL CHECKS PASSED (ZERO FLOATS) in 27.33s!
+PROVED: 33 / 35 Class B 4-pair degree pairs EXCLUDED.
+SURVIVING (2 / 35): unique 4-pair {x,z} with a_x = a_z = D in {13, 14}, all v != x,z have 6 <= d_v <= 10 and max pair mult <= 3.

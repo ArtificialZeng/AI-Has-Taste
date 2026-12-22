@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>37 份名单，两支队伍</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#153532;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1160px;padding:26px 34px 48px;margin:auto}
+header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #adc4bc;font:600 12px/2.8 system-ui;letter-spacing:.08em;color:#14635a}
+h1{font-size:clamp(28px,4.5vw,54px);margin:23px 0 6px;line-height:1.24;letter-spacing:-.045em}
+p{margin:8px 0 16px}.lead{font-size:18px;max-width:865px}button,textarea{font:inherit}button{border-radius:7px;border:1px solid #b9c9bf;padding:8px 15px;cursor:pointer;background:transparent;color:inherit;font-weight:550;transition:background .14s}button:hover{background:#e2eee7}
+.active,.run,.active:hover,.run:hover{background:#115d51;color:white;border-color:#115d51}
+nav{justify-content:start;margin:20px 0 16px}nav button{font-size:15px}#facts{padding:12px 16px;border-radius:7px;background:#e4eee6;color:#194f45;font-size:14px}#facts.warn{background:#ffeed4;color:#873916}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;margin:21px 0 15px}
+section{padding:22px 23px;border:1px solid #cdd6cf;border-radius:13px;background:#fffef9;min-width:0}
+h2{font-size:20px;margin:0}small,.muted,footer{font-size:13px;color:#47655e}.intro{font-size:14px;color:#36574d;margin:9px 0 12px}
+#people{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;max-height:410px;overflow:auto;padding:4px;margin:12px -4px 14px}
+#people button,.pill{font-variant-numeric:tabular-nums;border:1px solid transparent;text-align:center;color:white;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#people button{font-size:15px;font-weight:600;padding:12px 2px}
+.red{background:#bd3e39;border-radius:100px}.blue{background:#205b95;border-radius:7px}
+#people .red:hover{background:#9e302b}#people .blue:hover{background:#093e7c}
+#people .focus{outline:2px solid #142f2b;outline-offset:1px}#people.names{grid-template-columns:repeat(4,minmax(0,1fr))}
+#edges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;max-height:345px;overflow:auto;padding:3px;margin:8px -3px}
+#edges button{display:grid;grid-template-columns:25px repeat(5,minmax(0,1fr));gap:3px;align-items:center;padding:5px 4px;font-size:12px;background:#f4f6f1;border-color:transparent}
+#edges button:hover,#edges .picked{border-color:#477769;background:#e0ece3}
+#edges .wrong{border-color:#ce7a15;background:#ffeed2}#edges.names{grid-template-columns:1fr}.pill{display:inline-block;line-height:24px;font-weight:550}#score{font-size:20px;font-weight:bold;color:#096655}
+#score.alert,#err{color:#ac3d12}#err:empty{display:none}#selected{min-height:25px;overflow-wrap:anywhere}#assignment{max-height:9em;overflow:auto;white-space:pre-line;overflow-wrap:anywhere}#hint{font-size:14px;font-weight:500;color:#34594f}details{border-top:1px solid #cdd6cf;padding-top:12px;margin-top:16px}summary{cursor:pointer;color:#14594b;font-weight:600}
+textarea{background:white;display:block;width:100%;height:170px;padding:12px;border-radius:6px;border:1px solid #8ea9a1;resize:vertical;margin:12px 0;font-size:15px}#editor{padding:14px;background:#ebeee7;border-radius:8px;margin-bottom:14px}footer{margin-top:20px;padding-top:15px;border-top:1px solid #ced8ce}a{color:#005c4d}
+@media(max-width:840px){main{padding:18px 16px 30px}.grid{grid-template-columns:1fr;gap:14px}section{padding:16px}.lead{font-size:16px}nav{gap:7px}nav button{padding:7px 10px;font-size:14px}header{font-size:11px}#people{gap:6px}#people button{padding:9px 1px}#edges{grid-template-columns:1fr}#edges button{font-size:14px}.bar button{padding:8px 10px;font-size:14px}}
+#triples{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px;margin-top:14px;font-size:14px}#triples div{border-radius:7px;padding:7px 12px;overflow-wrap:anywhere;background:#e4eee6}
+#triples .double{background:#f9e8d3;color:#913612}#finder{margin-top:10px;border:none}select{border:1px solid #99afa2;border-radius:6px;font:inherit;padding:0 5px;color:inherit}
+#people.long{grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;max-height:405px}#people.long button{padding:8px 0}
+@media(max-width:520px){#people.long{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}#people.long button{font-size:13px;padding:7px 0}#people.names{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<main>
+<header><span>组合数学　/　五人名单</span><span>第二版　·　待外部复核</span></header>
+<h1 id="title">37 份名单，两支队伍</h1>
+<p class="lead" id="claim"></p>
+<nav><button id="case3">71 人 · 37 份名单</button><button id="case4">24 人 · 允许一对例外</button><button id="case2">30 人 · 37 份名单</button><button id="case1">35 人 · 43 份名单</button><button id="custom">输入自己的名单</button></nav>
+<div id="editor" hidden>
+<label for="txt">每行 5 个不同名字，用空格或逗号分隔。名字里请勿包含空格。可直接修改当前示例。</label>
+<textarea id="txt" spellcheck="false"></textarea>
+<div class="bar"><button class="run" id="load">检查并分队</button><small>本页仅在本机计算，最多接受 200 份名单。</small></div><p id="err" role="alert"></p>
+</div>
+<div id="facts"></div>
+<details id="finder"><summary id="checktext"></summary>
+<p id="triplehint"></p>
+<div class="bar"><label for="listno">查看第 <select id="listno"></select> 份名单中的 10 个三人组</label></div>
+<div id="triples"></div></details>
+<div class="grid">
+<section>
+<div class="bar"><h2>试着给一个人换队</h2><span id="tally"></span></div>
+<p class="intro">点选成员即可换队。红队用圆形，蓝队用方形。</p>
+<div id="people"></div>
+<div class="bar"><button id="reroll" class="run">重新分队</button><button id="same">全部放入红队</button></div>
+<p id="hint" role="status"></p>
+<details><summary>查看完整分队名单</summary><p id="assignment"></p></details>
+</section>
+<section>
+<div class="bar"><h2>两队都有人</h2><span id="score" aria-live="polite"></span></div>
+<p class="intro">同色名单排在最前面。滚动查看全部，点选一行可标出成员。</p>
+<div id="edges"></div><div class="muted" id="selected"></div>
+</section>
+</div>
+<details><summary>为什么总能找到一种分法？</summary>
+<p>先把所有人随机排成一列，依次加入红队。若这会使某份名单全红，当前的人就进蓝队。这样不会出现全红名单。若仍有名单全蓝，其中的五个人必定分别被另外五份名单挡住了。</p>
+<p>证明从队列末尾反向分析这五件事能否同时发生。如果存在无解的例子，就从中选一个人数最少的。按每个人的出场次数逐一筛查后，所有可能情形下失败的概率上界都严格小于 1，产生矛盾。这里展示的是具体分法，论文和证书核验的是所有满足条件的输入。</p>
+<p>定理 1 保证，任意两份最多重合 1 人时，至多 43 份五人名单一定有解。定理 2 保证，任意两份最多重合 2 人时，至多 37 份五人名单一定有解。总人数均不限，无需两队等大。尚未确定这些数字是否最优。</p>
+<p>定理 3 允许 37 份名单中至多有一对重合 3 人或 4 人。这条保证适用于参加者至多 24 人的情况，也适用于任意两个人都曾一起出现在某份名单中的情况。注意，同一对名单可能产生多个重复三人组。</p>
+</details>
+<footer>本地交互示例　·　<a href="37份名单-中文证明导读.md">中文导读</a>　·　<a href="Arms.pdf">英文证明</a>　·　<a href="Arms-proof.zip" id="pack">核验包</a>　·　配套文件放在同一目录即可打开。示例中使用编号代表人名。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let people,edges,team,selected=-1,which=1;
+function txt(id,s){$(id).textContent=s}
+function active(k){for(const [i,str] of ['custom','case1','case2','case3','case4'].entries()){$(str).classList.toggle('active',i===k);$(str).setAttribute('aria-pressed',i===k)}}
+function example(k){
+ const q=k===1?7:5,m=k===1?43:37;
+ let lists=Array.from({length:m},(_,i)=>Array.from({length:5},(_,j)=>String(j*q+1+(Math.floor(i/(q*q))*j*j+Math.floor(i/q)%q*j+i%q)%q)));
+ if(k===3){
+   lists=Array.from({length:35},(_,i)=>['1',String(2+i),String(2+(i+34)%35),String(37+i),String(37+(i+33)%35)]);
+   for(let b=0;b<2;b++)lists.push(Array.from({length:5},(_,j)=>String(2+10*b+2*j)))
+ }
+ if(k===4)lists=[[1, 6, 11, 16, 21], [2, 7, 12, 17, 22], [3, 8, 13, 18, 23], [4, 9, 14, 19, 24], [2, 8, 14, 20, 21], [3, 9, 15, 16, 22], [4, 10, 11, 17, 23], [5, 6, 12, 18, 24], [1, 8, 15, 17, 24], [3, 10, 12, 19, 21], [4, 6, 13, 20, 22], [5, 7, 14, 16, 23], [1, 9, 12, 20, 23], [2, 10, 13, 16, 24], [4, 7, 15, 18, 21], [5, 8, 11, 19, 22], [1, 10, 14, 18, 22], [2, 6, 15, 19, 23], [3, 7, 11, 20, 24], [5, 9, 13, 17, 21], [1, 7, 15, 20, 22], [2, 8, 11, 16, 23], [3, 9, 12, 17, 24], [5, 6, 14, 19, 21], [1, 8, 12, 18, 21], [2, 9, 13, 19, 22], [3, 10, 14, 20, 23], [4, 6, 15, 16, 24], [2, 10, 15, 17, 21], [3, 6, 11, 18, 22], [4, 7, 12, 19, 23], [5, 8, 13, 20, 24], [1, 10, 11, 19, 24], [3, 7, 13, 16, 21], [4, 8, 14, 17, 22], [5, 9, 15, 18, 23], [9, 6, 11, 16, 21]].map(r=>r.map(String));
+ if(k===2)for(let i=0;i<5;i++)lists[i][0]=String(26+i);
+ $('editor').hidden=true;install(lists,k);
+}
+function tripleAudit(k){
+ const all=new Map(),byRow=[];
+ edges.forEach((row,l)=>{
+   let keys=[];
+   for(let a=0;a<3;a++)for(let b=a+1;b<4;b++)for(let c=b+1;c<5;c++){
+     let ids=[row[a],row[b],row[c]].sort((x,y)=>x-y);
+     let key=ids.join('-');
+     if(!all.has(key))all.set(key,{ids,refs:[]});
+     all.get(key).refs.push(l+1);keys.push(key)
+   }
+   byRow.push(keys)
+ });
+ const repeats=[...all.values()].filter(x=>x.refs.length>1);
+ txt('checktext','核对三人组　·　共 '+all.size+' 组不同的三人组合，'+repeats.length+' 组重复出现');
+ txt('triplehint',repeats.length?'例如 '+repeats[0].ids.map(x=>people[x]).join('、')+' 在第 '+repeats[0].refs.join('、')+' 份中一起出现。出现重复本身不能说明分队无解。':(k===3?'这个例子有 71 人，恰好重合 1 人的名单对有 545 对，超出了旧版证明的两项门槛。新版已去掉这两项限制。':'')+'每一份五人名单可以选出 10 个三人组。没有任何一组出现在两份不同的名单里。');
+ const box=$('listno');box.replaceChildren(...edges.map((r,i)=>new Option(String(i+1),i)));box.value=String(repeats.length?repeats[0].refs[0]-1:0);
+ box.onchange=()=>{$('triples').replaceChildren(...byRow[Number(box.value)].map(key=>{
+   let t=document.createElement('div'),item=all.get(key);
+   t.className=item.refs.length>1?'double':'';
+   t.textContent=item.ids.map(x=>people[x]).join(' · ')+'　出现 '+item.refs.length+' 次';return t
+ }))};box.onchange()
+}
+function install(lists,k){
+ which=k;active(k);selected=-1;
+ people=[...new Set(lists.flat())].sort((a,b)=>a.localeCompare(b,'zh',{numeric:true}));
+ const ids=new Map(people.map((s,i)=>[s,i]));
+ edges=lists.map(row=>row.map(s=>ids.get(s)));
+ let overlap=0,single=0,exceptional=0;
+ const pairs=new Set();
+ for(const row of edges) for(const x of row) for(const y of row)if(x<y)pairs.add(x+'|'+y);
+ const covered=pairs.size===people.length*(people.length-1)/2;
+ for(let i=0;i<edges.length;i++)for(let j=0;j<i;j++){
+    let n=edges[i].filter(x=>edges[j].includes(x)).length;
+    if(n===1)single++; if(n>2)exceptional++;
+    overlap=Math.max(overlap,n)
+ }
+ const linear=overlap<=1&&edges.length<=43;
+ const second=overlap<=2&&edges.length<=37;
+ const third=edges.length===37&&exceptional<=1&&(people.length<=24||covered);
+ const status=linear?'符合定理 1':second?'符合定理 2':third?'符合定理 3':'超出本文的三项保证，仍可尝试分队';
+ $('facts').classList.toggle('warn',!linear&&!second&&!third);
+ txt('facts',people.length+' 人　 /　 '+edges.length+' 份名单　 /　 两份最多重合 '+overlap+' 人　 /　 恰好重合一人的有 '+single+' 对　 /　 重合至少三人的有 '+exceptional+' 对　 ·　 '+status);
+ txt('title',k===0?'自己的名单，能分成两队吗？':lists.length+' 份名单，两支队伍');
+ txt('claim',k===4?'第 1 份和第 37 份名单都写着 6、11、16、21 这四个人。只有这一对名单重合超过两人，总人数又只有 24 人，所以定理 3 仍能保证分队成功。':k===1?'每份名单有 5 人。只要任意两份最多重合 1 人，就一定能让每份名单都出现红蓝两队的成员。总人数不限。':k>1?'任意写下 37 份五人名单。只要没有三个人一起出现在两份名单上，就一定能分出红蓝两队，让每份名单都有两队的人。总人数不限。':'同一个名字始终代表同一个人。每份名单中都出现两种颜色，就算分队成功。');
+ for(const el of ['people','edges'])$(el).classList.toggle('names',people.some(s=>s.length>2));
+ $('people').classList.toggle('long',people.length>45&&people.every(s=>s.length<=2));
+ $('finder').open=false;tripleAudit(k);
+ if(k===3){
+   const red=new Set([2, 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 40, 43, 46, 49, 52, 53, 56, 57, 60, 61, 64, 65, 68, 69]);
+   team=people.map(x=>red.has(Number(x))?0:1);
+   draw();txt('hint','示例中每份恰好分成 2 人和 3 人。定理只保证两队都有人。');
+ }else solve();
+ $('people').scrollTop=0;$('edges').scrollTop=0
+}
+function bad(row,t){return row.every(i=>t[i]===t[row[0]])}
+function solve(){
+ const n=people.length,adj=people.map(()=>[]);
+ edges.forEach(r=>r.forEach(i=>adj[i].push(r)));
+ let best=edges.length+1,tries=0;
+ for(;tries<512&&best>0;tries++){
+    const order=Array.from({length:n},(_,i)=>i);
+    for(let j=n-1;j>0;j--){const a=Math.floor(Math.random()*(j+1));[order[j],order[a]]=[order[a],order[j]]}
+    let t=Array(n).fill(-1);
+    for(const j of order)t[j]=adj[j].some(r=>r.every(i=>i===j||t[i]===0))?1:0;
+    const fails=edges.filter(r=>bad(r,t)).length;
+    if(fails<best){best=fails;team=t}
+ }
+ draw();txt('hint',best?'尝试 512 次后，最少仍有 '+best+' 份同色。可以重试，这不能说明无解。':'第 '+tries+' 次排列成功，每份名单都已逐一检查。')
+}
+function draw(){
+ const reds=people.filter((_,i)=>team[i]===0),blues=people.filter((_,i)=>team[i]===1);
+ txt('tally','红 '+reds.length+' 人　蓝 '+blues.length+' 人');
+ txt('assignment','红队　'+reds.join('、')+'\n蓝队　'+blues.join('、'));
+ const frag=document.createDocumentFragment();
+ people.forEach((s,i)=>{
+   const b=document.createElement('button');b.className=team[i]?'blue':'red';b.textContent=s;
+   b.title=s+' · '+(team[i]?'蓝队':'红队');b.setAttribute('aria-label',b.title+'，点击换队');
+   b.classList.toggle('focus',selected>=0&&edges[selected].includes(i));
+   b.onclick=()=>{team[i]^=1;draw();$('people').children[i].focus({preventScroll:true});txt('hint',s+' 已换到'+(team[i]?'蓝队。':'红队。'))};
+   frag.append(b)
+ });$('people').replaceChildren(frag);
+ const rows=edges.map((r,i)=>({r,i,fail:bad(r,team)}));rows.sort((a,b)=>Number(b.fail)-Number(a.fail));
+ let fails=rows.filter(x=>x.fail).length;
+ txt('score',(edges.length-fails)+' / '+edges.length);$('score').classList.toggle('alert',!!fails);
+ const list=document.createDocumentFragment();
+ for(const {r,i,fail} of rows){
+    const btn=document.createElement('button');btn.className=(fail?'wrong ':'')+(selected===i?'picked':'');
+    btn.textContent=String(i+1).padStart(2,'0');btn.title='第 '+(i+1)+' 份　'+r.map(x=>people[x]).join('、')+(fail?'　同色':'　通过');
+    for(const j of r){const span=document.createElement('span');span.className='pill '+(team[j]?'blue':'red');span.textContent=people[j];btn.append(span)}
+    btn.onclick=()=>{selected=selected===i?-1:i;draw()};list.append(btn)
+ }
+ $('edges').replaceChildren(list);
+ txt('selected',selected<0?(fails?'仍有 '+fails+' 份名单同色。':'全部名单通过。'):'第 '+(selected+1)+' 份　'+edges[selected].map(i=>people[i]).join('、'))
+}
+$('case4').onclick=()=>example(4);$('case3').onclick=()=>example(3);$('case1').onclick=()=>example(1);$('case2').onclick=()=>example(2);$('reroll').onclick=()=>{solve();$('edges').scrollTop=0};
+$('same').onclick=()=>{team.fill(0);draw();txt('hint','现在所有名单都只有红队。试着让每一份都出现蓝队成员。')};
+$('custom').onclick=()=>{const ed=$('editor');if(ed.hidden){$('txt').value=edges.map(r=>r.map(i=>people[i]).join(' ')).join('\n');txt('err','');ed.hidden=false;active(0);$('txt').focus()}else{ed.hidden=true;active(which)}};
+$('load').onclick=()=>{
+ const lists=$('txt').value.trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split(/[\s,，、]+/));
+ if(!lists.length||lists.length>200){txt('err','请输入 1 至 200 行。');return}
+ let seen=new Set();
+ for(const [i,r] of lists.entries()){
+   if(r.length!==5||new Set(r).size!==5||r.some(s=>!s||s.length>40)){txt('err','第 '+(i+1)+' 行需要 5 个不同的名字，每个不超过 40 个字符。');return}
+   const key=JSON.stringify(r.slice().sort());if(seen.has(key)){txt('err','第 '+(i+1)+' 行与前面某一份重复。');return}seen.add(key)
+ }
+ $('editor').hidden=true;install(lists,0)
+};
+example(3)
+</script></html>
